@@ -1,0 +1,2850 @@
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" />
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{7F582E84-DE27-4FD3-9C96-50E71C01798A}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>HostelProject</RootNamespace>
+    <AssemblyName>HostelProject</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress>true</Use64BitIISExpress>
+    <IISExpressSSLPort>44366</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>3</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Azure.Core, Version=1.44.1.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Azure.Core.1.44.1\lib\net472\Azure.Core.dll</HintPath>
+    </Reference>
+    <Reference Include="Azure.Identity, Version=1.13.2.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Azure.Identity.1.13.2\lib\netstandard2.0\Azure.Identity.dll</HintPath>
+    </Reference>
+    <Reference Include="CKEditor.NET, Version=3.6.6.2, Culture=neutral, PublicKeyToken=e379cdf2f8354999, processorArchitecture=MSIL">
+      <HintPath>..\packages\CKEditor.net.1.0.0\lib\CKEditor.NET.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML, Version=0.105.0.0, Culture=neutral, PublicKeyToken=fd1eb21b62ae805b, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.0.105.0\lib\netstandard2.0\ClosedXML.dll</HintPath>
+    </Reference>
+    <Reference Include="ClosedXML.Parser, Version=1.0.0.0, Culture=neutral, PublicKeyToken=1d5f7376574c51ec, processorArchitecture=MSIL">
+      <HintPath>..\packages\ClosedXML.Parser.2.0.0\lib\netstandard2.0\ClosedXML.Parser.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml, Version=3.1.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.3.1.1\lib\net46\DocumentFormat.OpenXml.dll</HintPath>
+    </Reference>
+    <Reference Include="DocumentFormat.OpenXml.Framework, Version=3.1.1.0, Culture=neutral, PublicKeyToken=8fb06cb64d019a17, processorArchitecture=MSIL">
+      <HintPath>..\packages\DocumentFormat.OpenXml.Framework.3.1.1\lib\net46\DocumentFormat.OpenXml.Framework.dll</HintPath>
+    </Reference>
+    <Reference Include="ExcelNumberFormat, Version=1.1.0.0, Culture=neutral, PublicKeyToken=23c6f5d73be07eca, processorArchitecture=MSIL">
+      <HintPath>..\packages\ExcelNumberFormat.1.1.0\lib\net20\ExcelNumberFormat.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Agent.Intercept, Version=2.4.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.2.4.0\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.DependencyCollector, Version=2.23.0.29, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.23.0\lib\net452\Microsoft.AI.DependencyCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.PerfCounterCollector, Version=2.23.0.29, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.23.0\lib\net452\Microsoft.AI.PerfCounterCollector.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.ServerTelemetryChannel, Version=2.23.0.29, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.23.0\lib\net452\Microsoft.AI.ServerTelemetryChannel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.Web, Version=2.23.0.29, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.Web.2.23.0\lib\net452\Microsoft.AI.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AI.WindowsServer, Version=2.23.0.29, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.WindowsServer.2.23.0\lib\net452\Microsoft.AI.WindowsServer.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.ApplicationInsights, Version=2.23.0.29, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.ApplicationInsights.2.23.0\lib\net46\Microsoft.ApplicationInsights.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.TelemetryCorrelation, Version=1.0.8.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.TelemetryCorrelation.1.0.8\lib\net45\Microsoft.AspNet.TelemetryCorrelation.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.AsyncInterfaces, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.AsyncInterfaces.6.0.0\lib\net461\Microsoft.Bcl.AsyncInterfaces.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Bcl.HashCode, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Bcl.HashCode.1.1.1\lib\net461\Microsoft.Bcl.HashCode.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Identity.Client, Version=4.67.2.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Identity.Client.4.67.2\lib\net472\Microsoft.Identity.Client.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Identity.Client.Extensions.Msal, Version=4.67.2.0, Culture=neutral, PublicKeyToken=0a613f4dd989e8ae, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Identity.Client.Extensions.Msal.4.67.2\lib\netstandard2.0\Microsoft.Identity.Client.Extensions.Msal.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.IdentityModel.Abstractions, Version=6.35.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.IdentityModel.Abstractions.6.35.0\lib\net472\Microsoft.IdentityModel.Abstractions.dll</HintPath>
+    </Reference>
+    <Reference Include="RBush, Version=4.0.0.0, Culture=neutral, PublicKeyToken=c77e27b81f4d0187, processorArchitecture=MSIL">
+      <HintPath>..\packages\RBush.Signed.4.0.0\lib\net47\RBush.dll</HintPath>
+    </Reference>
+    <Reference Include="SixLabors.Fonts, Version=1.0.0.0, Culture=neutral, PublicKeyToken=d998eea7b14cab13, processorArchitecture=MSIL">
+      <HintPath>..\packages\SixLabors.Fonts.1.0.0\lib\netstandard2.0\SixLabors.Fonts.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.5.1\lib\net461\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ClientModel, Version=1.1.0.0, Culture=neutral, PublicKeyToken=92742159e12e44c8, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ClientModel.1.1.0\lib\netstandard2.0\System.ClientModel.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Data.Linq" />
+    <Reference Include="System.Design" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=6.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.6.0.1\lib\net461\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IdentityModel" />
+    <Reference Include="System.IO.FileSystem.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.AccessControl.5.0.0\lib\net461\System.IO.FileSystem.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Memory, Version=4.0.1.2, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.5.5\lib\net461\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Memory.Data, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.Data.6.0.0\lib\net461\System.Memory.Data.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.4.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.5.0\lib\net46\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Caching" />
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.0.0\lib\net461\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security" />
+    <Reference Include="System.Security.AccessControl, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.AccessControl.5.0.0\lib\net461\System.Security.AccessControl.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.ProtectedData, Version=4.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.ProtectedData.4.5.0\lib\net461\System.Security.Cryptography.ProtectedData.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Security.Principal.Windows, Version=5.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Principal.Windows.5.0.0\lib\net461\System.Security.Principal.Windows.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Encodings.Web, Version=6.0.0.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Encodings.Web.6.0.0\lib\net461\System.Text.Encodings.Web.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Text.Json, Version=6.0.0.10, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.Json.6.0.10\lib\net461\System.Text.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Threading.Tasks.Extensions, Version=4.2.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Threading.Tasks.Extensions.4.5.4\lib\net461\System.Threading.Tasks.Extensions.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ValueTuple, Version=4.0.3.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.ValueTuple.4.5.0\lib\net47\System.ValueTuple.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="WindowsBase" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\lib\net45\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <!-- CKEditor.NET: package layout varies (net40 / net35 / lib root). Pick first existing path. -->
+  <Choose>
+    <When Condition="Exists('$(MSBuildProjectDirectory)\..\packages\CkeditorForASP.NET.3.6.4\lib\net40\CKEditor.NET.dll')">
+      <ItemGroup>
+        <Reference Include="CKEditor.NET">
+          <HintPath>..\packages\CkeditorForASP.NET.3.6.4\lib\net40\CKEditor.NET.dll</HintPath>
+          <Private>True</Private>
+          <Aliases>CKEditorAsm</Aliases>
+        </Reference>
+      </ItemGroup>
+    </When>
+    <When Condition="Exists('$(MSBuildProjectDirectory)\..\packages\CkeditorForASP.NET.3.6.4\lib\net35\CKEditor.NET.dll')">
+      <ItemGroup>
+        <Reference Include="CKEditor.NET">
+          <HintPath>..\packages\CkeditorForASP.NET.3.6.4\lib\net35\CKEditor.NET.dll</HintPath>
+          <Private>True</Private>
+          <Aliases>CKEditorAsm</Aliases>
+        </Reference>
+      </ItemGroup>
+    </When>
+    <When Condition="Exists('$(MSBuildProjectDirectory)\..\packages\CkeditorForASP.NET.3.6.4\lib\CKEditor.NET.dll')">
+      <ItemGroup>
+        <Reference Include="CKEditor.NET">
+          <HintPath>..\packages\CkeditorForASP.NET.3.6.4\lib\CKEditor.NET.dll</HintPath>
+          <Private>True</Private>
+          <Aliases>CKEditorAsm</Aliases>
+        </Reference>
+      </ItemGroup>
+    </When>
+    <When Condition="Exists('$(MSBuildProjectDirectory)\lib\CKEditor.NET.dll')">
+      <ItemGroup>
+        <Reference Include="CKEditor.NET">
+          <HintPath>lib\CKEditor.NET.dll</HintPath>
+          <Private>True</Private>
+          <Aliases>CKEditorAsm</Aliases>
+        </Reference>
+      </ItemGroup>
+    </When>
+    <Otherwise />
+  </Choose>
+  <ItemGroup>
+    <Content Include="ACBill.aspx" />
+    <Content Include="AC_Unit_Master.aspx" />
+    <Content Include="AddonService.aspx" />
+    <Content Include="AddPromotion.aspx" />
+    <Content Include="AddProperty.aspx" />
+    <Content Include="AdjustedPaymentReport.aspx" />
+    <Content Include="Admin.aspx" />
+    <Content Include="AdmissionForm.aspx" />
+    <Content Include="AjustTransactionsReport.aspx" />
+    <Content Include="App_WebReferences\img\13e901e5a6d44854953b31fcd1751566.jpg" />
+    <Content Include="App_WebReferences\img\144ca29b75de454ba6c05539662fefda.jpg" />
+    <Content Include="App_WebReferences\img\155f12c918324dd882f0055b7200e09f.jpg" />
+    <Content Include="App_WebReferences\img\1a9eeaf26e364d6ca48d37e3d8e9d03c.jpg" />
+    <Content Include="App_WebReferences\img\1deb6140d1b54dbc8ab3d47a383369f9.jpg" />
+    <Content Include="App_WebReferences\img\1ebb88c90e494d2bba6274f49ead6b81.jpg" />
+    <Content Include="App_WebReferences\img\216d92db6a6a4291a421ce2d0f304490.jpg" />
+    <Content Include="App_WebReferences\img\227d018acea34b2dab6ca3c30004e96e.png" />
+    <Content Include="App_WebReferences\img\257a016ee8ae4e2996ba326f4bcbff73.jpg" />
+    <Content Include="App_WebReferences\img\267094fb8f834d048641222ad65d2b42.jpg" />
+    <Content Include="App_WebReferences\img\26dfe298b1e54645b38ee561f671a77c.jpg" />
+    <Content Include="App_WebReferences\img\3b0158f7f91345d59490abdc24e6c7a5.jpg" />
+    <Content Include="App_WebReferences\img\3eb724f109ae4f87899ab08f4190caff.jpg" />
+    <Content Include="App_WebReferences\img\42134414b84f4eac954b659be4ceca8e.png" />
+    <Content Include="App_WebReferences\img\46cfda5a1aa2479fa80035cce2754a2f.jpg" />
+    <Content Include="App_WebReferences\img\4d721a4053a94ea9ac6288735d4dea3f.jpg" />
+    <Content Include="App_WebReferences\img\51d8202b80ce45b9ab8f245272a18dfc.jpg" />
+    <Content Include="App_WebReferences\img\59f5115778e04f418de5f015dbaedef4.jpg" />
+    <Content Include="App_WebReferences\img\5bd251af400e4d898a384a0fb3279e4d.jpg" />
+    <Content Include="App_WebReferences\img\6259c76ff76540529499da165e092e3d.jpg" />
+    <Content Include="App_WebReferences\img\638414f069ab42ffb0945f048b6ee5a7.jpg" />
+    <Content Include="App_WebReferences\img\66a96347257e41b9a740b5cf239f6d2e.jpg" />
+    <Content Include="App_WebReferences\img\7b40da464f624753a1ec9cfcd3cfd233.jpg" />
+    <Content Include="App_WebReferences\img\7d81254827004f6289a4795674e95032.jpg" />
+    <Content Include="App_WebReferences\img\809af60c7ca24daba317034af60f202b.jpg" />
+    <Content Include="App_WebReferences\img\844147e7bccc42199b4bf668a747d220.jpg" />
+    <Content Include="App_WebReferences\img\8a3d2e1c62dd4c70913fe5bd2fff45c3.jpg" />
+    <Content Include="App_WebReferences\img\8cf48fe197b1463ebada55521b361e12.png" />
+    <Content Include="App_WebReferences\img\9542014098484485950e410ae1312ad6.jpg" />
+    <Content Include="App_WebReferences\img\9a5e71b29efe4c6999202c47463d125b.jpg" />
+    <Content Include="App_WebReferences\img\9d82afbef2e04acebca9af8536dc63f8.jpg" />
+    <Content Include="App_WebReferences\img\ajax-loader.gif" />
+    <Content Include="App_WebReferences\img\ajax-loader1.gif" />
+    <Content Include="App_WebReferences\img\avatar.png" />
+    <Content Include="App_WebReferences\img\avatar04.png" />
+    <Content Include="App_WebReferences\img\avatar2.png" />
+    <Content Include="App_WebReferences\img\avatar3.png" />
+    <Content Include="App_WebReferences\img\avatar5.png" />
+    <Content Include="App_WebReferences\img\b0239b027a4c4ecbb95410c1c9dff3e7.png" />
+    <Content Include="App_WebReferences\img\b5d2c06944954b08bbef993212ce2abc.jpg" />
+    <Content Include="App_WebReferences\img\b85c666b0c4c49828a4ab9d38609e8cd.jpeg" />
+    <Content Include="App_WebReferences\img\ba4cd2587d2845388214461befabe0e5.png" />
+    <Content Include="App_WebReferences\img\bc66b6dee7cc45b0ba3f3f8553f1cdc0.jpg" />
+    <Content Include="App_WebReferences\img\blur-background04.jpg" />
+    <Content Include="App_WebReferences\img\blur-background08.jpg" />
+    <Content Include="App_WebReferences\img\blur-background09.jpg" />
+    <Content Include="App_WebReferences\img\bootstrap-colorpicker\alpha-horizontal.png" />
+    <Content Include="App_WebReferences\img\bootstrap-colorpicker\alpha.png" />
+    <Content Include="App_WebReferences\img\bootstrap-colorpicker\hue-horizontal.png" />
+    <Content Include="App_WebReferences\img\bootstrap-colorpicker\hue.png" />
+    <Content Include="App_WebReferences\img\bootstrap-colorpicker\saturation.png" />
+    <Content Include="App_WebReferences\img\can-16-.gif" />
+    <Content Include="App_WebReferences\img\cdceeef6a47e4999bd92adb2c3938fe8.png" />
+    <Content Include="App_WebReferences\img\Close-icon.png" />
+    <Content Include="App_WebReferences\img\credit\american-express.png" />
+    <Content Include="App_WebReferences\img\credit\cirrus.png" />
+    <Content Include="App_WebReferences\img\credit\mastercard.png" />
+    <Content Include="App_WebReferences\img\credit\mestro.png" />
+    <Content Include="App_WebReferences\img\credit\paypal.png" />
+    <Content Include="App_WebReferences\img\credit\paypal2.png" />
+    <Content Include="App_WebReferences\img\credit\visa.png" />
+    <Content Include="App_WebReferences\img\d64e02de696b446296f5d8e6ec286623.jpg" />
+    <Content Include="App_WebReferences\img\Delete.png" />
+    <Content Include="App_WebReferences\img\f452e77869ba4ad4a5bf708c4ca4f083.jpg" />
+    <Content Include="App_WebReferences\img\f754cef8feaa492d92931e5dd57f0513.png" />
+    <Content Include="App_WebReferences\img\icon-Cancel.png" />
+    <Content Include="App_WebReferences\img\icon-edit.png" />
+    <Content Include="App_WebReferences\img\icon-update.png" />
+    <Content Include="App_WebReferences\img\icons.png" />
+    <Content Include="App_WebReferences\img\logo.png" />
+    <Content Include="App_WebReferences\img\sprite-skin-flat.png" />
+    <Content Include="App_WebReferences\img\sprite-skin-nice.png" />
+    <Content Include="App_WebReferences\img\user-bg.png" />
+    <Content Include="App_WebReferences\img\user.jpg" />
+    <Content Include="App_WebReferences\img\user2.jpg" />
+    <Content Include="ApplicationInsights.config" />
+    <None Include="App_WebReferences\ServiceReference1\configuration.svcinfo" />
+    <Content Include="App_WebReferences\ServiceReference1\configuration91.svcinfo.xml" />
+    <None Include="App_WebReferences\ServiceReference1\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="ArrivalReport.aspx" />
+    <Content Include="assets\css\animate.css" />
+    <Content Include="assets\css\pages\login-soft.css" />
+    <Content Include="assets\css\print.css" />
+    <Content Include="assets\css\style-metro.css" />
+    <Content Include="assets\css\style-non-responsive.css" />
+    <Content Include="assets\css\style-responsive.css" />
+    <Content Include="assets\css\style.css" />
+    <Content Include="assets\css\themes\blue.css" />
+    <Content Include="assets\css\themes\brown.css" />
+    <Content Include="assets\css\themes\default.css" />
+    <Content Include="assets\css\themes\grey.css" />
+    <Content Include="assets\css\themes\light.css" />
+    <Content Include="assets\css\themes\purple.css" />
+    <Content Include="assets\fonts\font.css" />
+    <Content Include="assets\img\ajax-loading.gif" />
+    <Content Include="assets\img\ajax-modal-loading.gif" />
+    <Content Include="assets\img\arrow-down.png" />
+    <Content Include="assets\img\bg-opacity.png" />
+    <Content Include="assets\img\bg-white-lock.png" />
+    <Content Include="assets\img\bg-white.png" />
+    <Content Include="assets\img\bg\1.jpg" />
+    <Content Include="assets\img\bg\2.jpg" />
+    <Content Include="assets\img\bg\3.jpg" />
+    <Content Include="assets\img\datatable-row-openclose.png" />
+    <Content Include="assets\img\flags\ad.png" />
+    <Content Include="assets\img\flags\ae.png" />
+    <Content Include="assets\img\flags\af.png" />
+    <Content Include="assets\img\flags\ag.png" />
+    <Content Include="assets\img\flags\ai.png" />
+    <Content Include="assets\img\flags\al.png" />
+    <Content Include="assets\img\flags\am.png" />
+    <Content Include="assets\img\flags\an.png" />
+    <Content Include="assets\img\flags\ao.png" />
+    <Content Include="assets\img\flags\ar.png" />
+    <Content Include="assets\img\flags\as.png" />
+    <Content Include="assets\img\flags\at.png" />
+    <Content Include="assets\img\flags\au.png" />
+    <Content Include="assets\img\flags\aw.png" />
+    <Content Include="assets\img\flags\ax.png" />
+    <Content Include="assets\img\flags\az.png" />
+    <Content Include="assets\img\flags\ba.png" />
+    <Content Include="assets\img\flags\bb.png" />
+    <Content Include="assets\img\flags\bd.png" />
+    <Content Include="assets\img\flags\be.png" />
+    <Content Include="assets\img\flags\bf.png" />
+    <Content Include="assets\img\flags\bg.png" />
+    <Content Include="assets\img\flags\bh.png" />
+    <Content Include="assets\img\flags\bi.png" />
+    <Content Include="assets\img\flags\bj.png" />
+    <Content Include="assets\img\flags\bm.png" />
+    <Content Include="assets\img\flags\bn.png" />
+    <Content Include="assets\img\flags\bo.png" />
+    <Content Include="assets\img\flags\br.png" />
+    <Content Include="assets\img\flags\bs.png" />
+    <Content Include="assets\img\flags\bt.png" />
+    <Content Include="assets\img\flags\bv.png" />
+    <Content Include="assets\img\flags\bw.png" />
+    <Content Include="assets\img\flags\by.png" />
+    <Content Include="assets\img\flags\bz.png" />
+    <Content Include="assets\img\flags\ca.png" />
+    <Content Include="assets\img\flags\catalonia.png" />
+    <Content Include="assets\img\flags\cc.png" />
+    <Content Include="assets\img\flags\cd.png" />
+    <Content Include="assets\img\flags\cf.png" />
+    <Content Include="assets\img\flags\cg.png" />
+    <Content Include="assets\img\flags\ch.png" />
+    <Content Include="assets\img\flags\ci.png" />
+    <Content Include="assets\img\flags\ck.png" />
+    <Content Include="assets\img\flags\cl.png" />
+    <Content Include="assets\img\flags\cm.png" />
+    <Content Include="assets\img\flags\cn.png" />
+    <Content Include="assets\img\flags\co.png" />
+    <Content Include="assets\img\flags\cr.png" />
+    <Content Include="assets\img\flags\cs.png" />
+    <Content Include="assets\img\flags\cu.png" />
+    <Content Include="assets\img\flags\cv.png" />
+    <Content Include="assets\img\flags\cx.png" />
+    <Content Include="assets\img\flags\cy.png" />
+    <Content Include="assets\img\flags\cz.png" />
+    <Content Include="assets\img\flags\de.png" />
+    <Content Include="assets\img\flags\dj.png" />
+    <Content Include="assets\img\flags\dk.png" />
+    <Content Include="assets\img\flags\dm.png" />
+    <Content Include="assets\img\flags\do.png" />
+    <Content Include="assets\img\flags\dz.png" />
+    <Content Include="assets\img\flags\ec.png" />
+    <Content Include="assets\img\flags\ee.png" />
+    <Content Include="assets\img\flags\eg.png" />
+    <Content Include="assets\img\flags\eh.png" />
+    <Content Include="assets\img\flags\england.png" />
+    <Content Include="assets\img\flags\er.png" />
+    <Content Include="assets\img\flags\es.png" />
+    <Content Include="assets\img\flags\et.png" />
+    <Content Include="assets\img\flags\europeanunion.png" />
+    <Content Include="assets\img\flags\fam.png" />
+    <Content Include="assets\img\flags\fi.png" />
+    <Content Include="assets\img\flags\fj.png" />
+    <Content Include="assets\img\flags\fk.png" />
+    <Content Include="assets\img\flags\fm.png" />
+    <Content Include="assets\img\flags\fo.png" />
+    <Content Include="assets\img\flags\fr.png" />
+    <Content Include="assets\img\flags\ga.png" />
+    <Content Include="assets\img\flags\gb.png" />
+    <Content Include="assets\img\flags\gd.png" />
+    <Content Include="assets\img\flags\ge.png" />
+    <Content Include="assets\img\flags\gf.png" />
+    <Content Include="assets\img\flags\gh.png" />
+    <Content Include="assets\img\flags\gi.png" />
+    <Content Include="assets\img\flags\gl.png" />
+    <Content Include="assets\img\flags\gm.png" />
+    <Content Include="assets\img\flags\gn.png" />
+    <Content Include="assets\img\flags\gp.png" />
+    <Content Include="assets\img\flags\gq.png" />
+    <Content Include="assets\img\flags\gr.png" />
+    <Content Include="assets\img\flags\gs.png" />
+    <Content Include="assets\img\flags\gt.png" />
+    <Content Include="assets\img\flags\gu.png" />
+    <Content Include="assets\img\flags\gw.png" />
+    <Content Include="assets\img\flags\gy.png" />
+    <Content Include="assets\img\flags\hk.png" />
+    <Content Include="assets\img\flags\hm.png" />
+    <Content Include="assets\img\flags\hn.png" />
+    <Content Include="assets\img\flags\hr.png" />
+    <Content Include="assets\img\flags\ht.png" />
+    <Content Include="assets\img\flags\hu.png" />
+    <Content Include="assets\img\flags\id.png" />
+    <Content Include="assets\img\flags\ie.png" />
+    <Content Include="assets\img\flags\il.png" />
+    <Content Include="assets\img\flags\in.png" />
+    <Content Include="assets\img\flags\io.png" />
+    <Content Include="assets\img\flags\iq.png" />
+    <Content Include="assets\img\flags\ir.png" />
+    <Content Include="assets\img\flags\is.png" />
+    <Content Include="assets\img\flags\it.png" />
+    <Content Include="assets\img\flags\jm.png" />
+    <Content Include="assets\img\flags\jo.png" />
+    <Content Include="assets\img\flags\jp.png" />
+    <Content Include="assets\img\flags\ke.png" />
+    <Content Include="assets\img\flags\kg.png" />
+    <Content Include="assets\img\flags\kh.png" />
+    <Content Include="assets\img\flags\ki.png" />
+    <Content Include="assets\img\flags\km.png" />
+    <Content Include="assets\img\flags\kn.png" />
+    <Content Include="assets\img\flags\kp.png" />
+    <Content Include="assets\img\flags\kr.png" />
+    <Content Include="assets\img\flags\kw.png" />
+    <Content Include="assets\img\flags\ky.png" />
+    <Content Include="assets\img\flags\kz.png" />
+    <Content Include="assets\img\flags\la.png" />
+    <Content Include="assets\img\flags\lb.png" />
+    <Content Include="assets\img\flags\lc.png" />
+    <Content Include="assets\img\flags\li.png" />
+    <Content Include="assets\img\flags\lk.png" />
+    <Content Include="assets\img\flags\lr.png" />
+    <Content Include="assets\img\flags\ls.png" />
+    <Content Include="assets\img\flags\lt.png" />
+    <Content Include="assets\img\flags\lu.png" />
+    <Content Include="assets\img\flags\lv.png" />
+    <Content Include="assets\img\flags\ly.png" />
+    <Content Include="assets\img\flags\ma.png" />
+    <Content Include="assets\img\flags\mc.png" />
+    <Content Include="assets\img\flags\md.png" />
+    <Content Include="assets\img\flags\me.png" />
+    <Content Include="assets\img\flags\mg.png" />
+    <Content Include="assets\img\flags\mh.png" />
+    <Content Include="assets\img\flags\mk.png" />
+    <Content Include="assets\img\flags\ml.png" />
+    <Content Include="assets\img\flags\mm.png" />
+    <Content Include="assets\img\flags\mn.png" />
+    <Content Include="assets\img\flags\mo.png" />
+    <Content Include="assets\img\flags\mp.png" />
+    <Content Include="assets\img\flags\mq.png" />
+    <Content Include="assets\img\flags\mr.png" />
+    <Content Include="assets\img\flags\ms.png" />
+    <Content Include="assets\img\flags\mt.png" />
+    <Content Include="assets\img\flags\mu.png" />
+    <Content Include="assets\img\flags\mv.png" />
+    <Content Include="assets\img\flags\mw.png" />
+    <Content Include="assets\img\flags\mx.png" />
+    <Content Include="assets\img\flags\my.png" />
+    <Content Include="assets\img\flags\mz.png" />
+    <Content Include="assets\img\flags\na.png" />
+    <Content Include="assets\img\flags\nc.png" />
+    <Content Include="assets\img\flags\ne.png" />
+    <Content Include="assets\img\flags\nf.png" />
+    <Content Include="assets\img\flags\ng.png" />
+    <Content Include="assets\img\flags\ni.png" />
+    <Content Include="assets\img\flags\nl.png" />
+    <Content Include="assets\img\flags\no.png" />
+    <Content Include="assets\img\flags\np.png" />
+    <Content Include="assets\img\flags\nr.png" />
+    <Content Include="assets\img\flags\nu.png" />
+    <Content Include="assets\img\flags\nz.png" />
+    <Content Include="assets\img\flags\om.png" />
+    <Content Include="assets\img\flags\pa.png" />
+    <Content Include="assets\img\flags\pe.png" />
+    <Content Include="assets\img\flags\pf.png" />
+    <Content Include="assets\img\flags\pg.png" />
+    <Content Include="assets\img\flags\ph.png" />
+    <Content Include="assets\img\flags\pk.png" />
+    <Content Include="assets\img\flags\pl.png" />
+    <Content Include="assets\img\flags\pm.png" />
+    <Content Include="assets\img\flags\pn.png" />
+    <Content Include="assets\img\flags\pr.png" />
+    <Content Include="assets\img\flags\ps.png" />
+    <Content Include="assets\img\flags\pt.png" />
+    <Content Include="assets\img\flags\pw.png" />
+    <Content Include="assets\img\flags\py.png" />
+    <Content Include="assets\img\flags\qa.png" />
+    <Content Include="assets\img\flags\re.png" />
+    <Content Include="assets\img\flags\readme.txt" />
+    <Content Include="assets\img\flags\ro.png" />
+    <Content Include="assets\img\flags\rs.png" />
+    <Content Include="assets\img\flags\ru.png" />
+    <Content Include="assets\img\flags\rw.png" />
+    <Content Include="assets\img\flags\sa.png" />
+    <Content Include="assets\img\flags\sb.png" />
+    <Content Include="assets\img\flags\sc.png" />
+    <Content Include="assets\img\flags\scotland.png" />
+    <Content Include="assets\img\flags\sd.png" />
+    <Content Include="assets\img\flags\se.png" />
+    <Content Include="assets\img\flags\sg.png" />
+    <Content Include="assets\img\flags\sh.png" />
+    <Content Include="assets\img\flags\si.png" />
+    <Content Include="assets\img\flags\sj.png" />
+    <Content Include="assets\img\flags\sk.png" />
+    <Content Include="assets\img\flags\sl.png" />
+    <Content Include="assets\img\flags\sm.png" />
+    <Content Include="assets\img\flags\sn.png" />
+    <Content Include="assets\img\flags\so.png" />
+    <Content Include="assets\img\flags\sr.png" />
+    <Content Include="assets\img\flags\st.png" />
+    <Content Include="assets\img\flags\sv.png" />
+    <Content Include="assets\img\flags\sy.png" />
+    <Content Include="assets\img\flags\sz.png" />
+    <Content Include="assets\img\flags\tc.png" />
+    <Content Include="assets\img\flags\td.png" />
+    <Content Include="assets\img\flags\tf.png" />
+    <Content Include="assets\img\flags\tg.png" />
+    <Content Include="assets\img\flags\th.png" />
+    <Content Include="assets\img\flags\tj.png" />
+    <Content Include="assets\img\flags\tk.png" />
+    <Content Include="assets\img\flags\tl.png" />
+    <Content Include="assets\img\flags\tm.png" />
+    <Content Include="assets\img\flags\tn.png" />
+    <Content Include="assets\img\flags\to.png" />
+    <Content Include="assets\img\flags\tr.png" />
+    <Content Include="assets\img\flags\tt.png" />
+    <Content Include="assets\img\flags\tv.png" />
+    <Content Include="assets\img\flags\tw.png" />
+    <Content Include="assets\img\flags\tz.png" />
+    <Content Include="assets\img\flags\ua.png" />
+    <Content Include="assets\img\flags\ug.png" />
+    <Content Include="assets\img\flags\um.png" />
+    <Content Include="assets\img\flags\us.png" />
+    <Content Include="assets\img\flags\uy.png" />
+    <Content Include="assets\img\flags\uz.png" />
+    <Content Include="assets\img\flags\va.png" />
+    <Content Include="assets\img\flags\vc.png" />
+    <Content Include="assets\img\flags\ve.png" />
+    <Content Include="assets\img\flags\vg.png" />
+    <Content Include="assets\img\flags\vi.png" />
+    <Content Include="assets\img\flags\vn.png" />
+    <Content Include="assets\img\flags\vu.png" />
+    <Content Include="assets\img\flags\wales.png" />
+    <Content Include="assets\img\flags\wf.png" />
+    <Content Include="assets\img\flags\ws.png" />
+    <Content Include="assets\img\flags\ye.png" />
+    <Content Include="assets\img\flags\yt.png" />
+    <Content Include="assets\img\flags\za.png" />
+    <Content Include="assets\img\flags\zm.png" />
+    <Content Include="assets\img\flags\zw.png" />
+    <Content Include="assets\img\hor-menu-search-close-white.png" />
+    <Content Include="assets\img\hor-menu-search-close.png" />
+    <Content Include="assets\img\hor-menu-search.jpg" />
+    <Content Include="assets\img\hor-menu-search.png" />
+    <Content Include="assets\img\icon-color-close.png" />
+    <Content Include="assets\img\icon-color.png" />
+    <Content Include="assets\img\icon-img-down.png" />
+    <Content Include="assets\img\icon-img-up.png" />
+    <Content Include="assets\img\inbox-nav-arrow-blue.png" />
+    <Content Include="assets\img\input-spinner.gif" />
+    <Content Include="assets\img\loading.gif" />
+    <Content Include="assets\img\menu-toggler.png" />
+    <Content Include="assets\img\overlay-icon.png" />
+    <Content Include="assets\img\portlet-collapse-icon-white.png" />
+    <Content Include="assets\img\portlet-collapse-icon.png" />
+    <Content Include="assets\img\portlet-config-icon-white.png" />
+    <Content Include="assets\img\portlet-config-icon.png" />
+    <Content Include="assets\img\portlet-expand-icon-white.png" />
+    <Content Include="assets\img\portlet-expand-icon.png" />
+    <Content Include="assets\img\portlet-reload-icon-white.png" />
+    <Content Include="assets\img\portlet-reload-icon.png" />
+    <Content Include="assets\img\portlet-remove-icon-white.png" />
+    <Content Include="assets\img\portlet-remove-icon.png" />
+    <Content Include="assets\img\remove-icon-small.png" />
+    <Content Include="assets\img\search-icon-blue.png" />
+    <Content Include="assets\img\search-icon-brown.png" />
+    <Content Include="assets\img\search-icon-purple.png" />
+    <Content Include="assets\img\search-icon-red.png" />
+    <Content Include="assets\img\search-icon-white.png" />
+    <Content Include="assets\img\search-icon.png" />
+    <Content Include="assets\img\select-caret.png" />
+    <Content Include="assets\img\sidebar-menu-arrow-green-right.png" />
+    <Content Include="assets\img\sidebar-menu-arrow-green.png" />
+    <Content Include="assets\img\sidebar-menu-arrow-right.png" />
+    <Content Include="assets\img\sidebar-menu-arrow-rtl.png" />
+    <Content Include="assets\img\sidebar-menu-arrow.png" />
+    <Content Include="assets\img\sidebar-search-close-blue.png" />
+    <Content Include="assets\img\sidebar-search-close-brown.png" />
+    <Content Include="assets\img\sidebar-search-close-light.png" />
+    <Content Include="assets\img\sidebar-search-close-purple.png" />
+    <Content Include="assets\img\sidebar-search-close.png" />
+    <Content Include="assets\img\sidebar-toggler-blue.jpg" />
+    <Content Include="assets\img\sidebar-toggler-brown.jpg" />
+    <Content Include="assets\img\sidebar-toggler-light.jpg" />
+    <Content Include="assets\img\sidebar-toggler-purple.jpg" />
+    <Content Include="assets\img\sidebar-toggler.jpg" />
+    <Content Include="assets\img\sidebar-toggler.png" />
+    <Content Include="assets\img\social\amazon.png" />
+    <Content Include="assets\img\social\behance.png" />
+    <Content Include="assets\img\social\blogger.png" />
+    <Content Include="assets\img\social\deviantart.png" />
+    <Content Include="assets\img\social\dribbble.png" />
+    <Content Include="assets\img\social\dropbox.png" />
+    <Content Include="assets\img\social\evernote.png" />
+    <Content Include="assets\img\social\facebook.png" />
+    <Content Include="assets\img\social\forrst.png" />
+    <Content Include="assets\img\social\github.png" />
+    <Content Include="assets\img\social\googleplus.png" />
+    <Content Include="assets\img\social\instagram.png" />
+    <Content Include="assets\img\social\jolicloud.png" />
+    <Content Include="assets\img\social\last-fm.png" />
+    <Content Include="assets\img\social\linkedin.png" />
+    <Content Include="assets\img\social\picasa.png" />
+    <Content Include="assets\img\social\pintrest.png" />
+    <Content Include="assets\img\social\rss.png" />
+    <Content Include="assets\img\social\skype.png" />
+    <Content Include="assets\img\social\spotify.png" />
+    <Content Include="assets\img\social\stumbleupon.png" />
+    <Content Include="assets\img\social\tumblr.png" />
+    <Content Include="assets\img\social\twitter.png" />
+    <Content Include="assets\img\social\vimeo.png" />
+    <Content Include="assets\img\social\vk.png" />
+    <Content Include="assets\img\social\wordpress.png" />
+    <Content Include="assets\img\social\xing.png" />
+    <Content Include="assets\img\social\yahoo.png" />
+    <Content Include="assets\img\social\youtube.png" />
+    <Content Include="assets\img\syncfusion-icons-white.png" />
+    <Content Include="assets\img\syncfusion-icons.png" />
+    <Content Include="assets\plugins\backstretch\jquery.backstretch.js" />
+    <Content Include="assets\plugins\backstretch\jquery.backstretch.min.js" />
+    <Content Include="assets\plugins\bootstrap-colorpicker\css\colorpicker.css" />
+    <Content Include="assets\plugins\bootstrap-colorpicker\img\alpha.png" />
+    <Content Include="assets\plugins\bootstrap-colorpicker\img\hue.png" />
+    <Content Include="assets\plugins\bootstrap-colorpicker\img\saturation.png" />
+    <Content Include="assets\plugins\bootstrap-colorpicker\js\bootstrap-colorpicker.js" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\examples\index.html" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\static\js\jquery.min.js" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\static\js\jquery.toggle.buttons.js" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\static\stylesheets\bootstrap-toggle-buttons.css" />
+    <Content Include="assets\plugins\bootstrap\css\bootstrap-responsive.css" />
+    <Content Include="assets\plugins\bootstrap\css\bootstrap-responsive.min.css" />
+    <Content Include="assets\plugins\bootstrap\css\bootstrap.css" />
+    <Content Include="assets\plugins\bootstrap\css\bootstrap.min.css" />
+    <Content Include="assets\plugins\bootstrap\img\glyphicons-halflings-white.png" />
+    <Content Include="assets\plugins\bootstrap\img\glyphicons-halflings.png" />
+    <Content Include="assets\plugins\bootstrap\js\bootstrap.js" />
+    <Content Include="assets\plugins\bootstrap\js\bootstrap.min.js" />
+    <Content Include="assets\plugins\countdown\jquery.countdown.js" />
+    <Content Include="assets\plugins\countdown\plugin\countdownBasic.html" />
+    <Content Include="assets\plugins\countdown\plugin\countdownGlowing.gif" />
+    <Content Include="assets\plugins\countdown\plugin\countdownLED.png" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-ar.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-bg.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-bn.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-bs.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-ca.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-cs.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-cy.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-da.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-de.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-el.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-es.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-et.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-fa.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-fi.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-fr.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-gl.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-gu.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-he.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-hr.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-hu.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-hy.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-id.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-it.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-ja.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-kn.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-ko.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-lt.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-lv.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-ml.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-ms.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-my.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-nb.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-nl.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-pl.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-pt-BR.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-ro.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-ru.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-sk.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-sl.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-sq.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-sr-SR.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-sr.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-sv.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-th.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-tr.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-uk.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-uz.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-vi.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-zh-CN.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown-zh-TW.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown.css" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown.js" />
+    <Content Include="assets\plugins\countdown\plugin\jquery.countdown.min.js" />
+    <Content Include="assets\plugins\excanvas.min.js" />
+    <Content Include="assets\plugins\fancybox\demo\1_b.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\1_s.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\2_b.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\2_s.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\3_b.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\3_s.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\4_b.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\4_s.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\5_b.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\5_s.jpg" />
+    <Content Include="assets\plugins\fancybox\demo\ajax.txt" />
+    <Content Include="assets\plugins\fancybox\demo\iframe.html" />
+    <Content Include="assets\plugins\fancybox\demo\index.html" />
+    <Content Include="assets\plugins\fancybox\lib\jquery-1.8.2.min.js" />
+    <Content Include="assets\plugins\fancybox\lib\jquery.mousewheel-3.0.6.pack.js" />
+    <Content Include="assets\plugins\fancybox\source\blank.gif" />
+    <Content Include="assets\plugins\fancybox\source\fancybox_loading.gif" />
+    <Content Include="assets\plugins\fancybox\source\fancybox_overlay.png" />
+    <Content Include="assets\plugins\fancybox\source\fancybox_sprite.png" />
+    <Content Include="assets\plugins\fancybox\source\helpers\fancybox_buttons.png" />
+    <Content Include="assets\plugins\fancybox\source\helpers\jquery.fancybox-buttons.css" />
+    <Content Include="assets\plugins\fancybox\source\helpers\jquery.fancybox-buttons.js" />
+    <Content Include="assets\plugins\fancybox\source\helpers\jquery.fancybox-media.js" />
+    <Content Include="assets\plugins\fancybox\source\helpers\jquery.fancybox-thumbs.css" />
+    <Content Include="assets\plugins\fancybox\source\helpers\jquery.fancybox-thumbs.js" />
+    <Content Include="assets\plugins\fancybox\source\jquery.fancybox.css" />
+    <Content Include="assets\plugins\fancybox\source\jquery.fancybox.js" />
+    <Content Include="assets\plugins\fancybox\source\jquery.fancybox.pack.js" />
+    <Content Include="assets\plugins\font-awesome\css\font-awesome-ie7.css" />
+    <Content Include="assets\plugins\font-awesome\css\font-awesome-ie7.min.css" />
+    <Content Include="assets\plugins\font-awesome\css\font-awesome.css" />
+    <Content Include="assets\plugins\font-awesome\css\font-awesome.min.css" />
+    <Content Include="assets\plugins\font-awesome\font\fontawesome-webfont.svg" />
+    <Content Include="assets\plugins\glyphicons\css\glyphicons.css" />
+    <Content Include="assets\plugins\glyphicons\css\style.css" />
+    <Content Include="assets\plugins\glyphicons\fonts\glyphicons-regular.svg" />
+    <Content Include="assets\plugins\glyphicons\images\glyphicons-white.png" />
+    <Content Include="assets\plugins\glyphicons\images\glyphicons-white.svg" />
+    <Content Include="assets\plugins\glyphicons\images\glyphicons.png" />
+    <Content Include="assets\plugins\glyphicons\images\glyphicons.svg" />
+    <Content Include="assets\plugins\glyphicons\index.html" />
+    <Content Include="assets\plugins\glyphicons\scripts\modernizr.js" />
+    <Content Include="assets\plugins\glyphicons\scripts\modernizr_license.txt" />
+    <Content Include="assets\plugins\glyphicons_halflings\css\halflings.css" />
+    <Content Include="assets\plugins\glyphicons_halflings\css\style.css" />
+    <Content Include="assets\plugins\glyphicons_halflings\fonts\glyphiconshalflings-regular.svg" />
+    <Content Include="assets\plugins\glyphicons_halflings\images\glyphicons_halflings-white.png" />
+    <Content Include="assets\plugins\glyphicons_halflings\images\glyphicons_halflings-white.svg" />
+    <Content Include="assets\plugins\glyphicons_halflings\images\glyphicons_halflings.png" />
+    <Content Include="assets\plugins\glyphicons_halflings\images\glyphicons_halflings.svg" />
+    <Content Include="assets\plugins\glyphicons_halflings\index.html" />
+    <Content Include="assets\plugins\glyphicons_halflings\scripts\modernizr.js" />
+    <Content Include="assets\plugins\glyphicons_halflings\scripts\modernizr_license.txt" />
+    <Content Include="assets\plugins\gritter\css\jquery.gritter.css" />
+    <Content Include="assets\plugins\gritter\images\gritter-blue.png" />
+    <Content Include="assets\plugins\gritter\images\gritter-brown.png" />
+    <Content Include="assets\plugins\gritter\images\gritter-light.png" />
+    <Content Include="assets\plugins\gritter\images\gritter-long.png" />
+    <Content Include="assets\plugins\gritter\images\gritter-purple.png" />
+    <Content Include="assets\plugins\gritter\images\gritter.png" />
+    <Content Include="assets\plugins\gritter\images\ie-spacer.gif" />
+    <Content Include="assets\plugins\gritter\images_original\gritter-light.png" />
+    <Content Include="assets\plugins\gritter\images_original\gritter-long.png" />
+    <Content Include="assets\plugins\gritter\images_original\gritter.png" />
+    <Content Include="assets\plugins\gritter\images_original\ie-spacer.gif" />
+    <Content Include="assets\plugins\gritter\images_original\trees.jpg" />
+    <Content Include="assets\plugins\gritter\index.html" />
+    <Content Include="assets\plugins\gritter\js\jquery.gritter.js" />
+    <Content Include="assets\plugins\gritter\js\jquery.gritter.min.js" />
+    <Content Include="assets\plugins\jquery-1.10.1.min.js" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\examples\excanvas.js" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\examples\index.html" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\examples\style.css" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\img\easy-pie-chart.png" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\jquery.easy-pie-chart.css" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\jquery.easy-pie-chart.js" />
+    <Content Include="assets\plugins\jquery-inputmask\jquery.inputmask.bundle.js" />
+    <Content Include="assets\plugins\jquery-inputmask\jquery.inputmask.bundle.min.js" />
+    <Content Include="assets\plugins\jquery-knob\index.html" />
+    <Content Include="assets\plugins\jquery-knob\js\jquery.knob.js" />
+    <Content Include="assets\plugins\jquery-migrate-1.2.1.min.js" />
+    <Content Include="assets\plugins\jquery-multi-select\css\multi-select-metro.css" />
+    <Content Include="assets\plugins\jquery-multi-select\css\multi-select.css" />
+    <Content Include="assets\plugins\jquery-multi-select\img\switch.png" />
+    <Content Include="assets\plugins\jquery-multi-select\js\jquery.multi-select.js" />
+    <Content Include="assets\plugins\jquery-multi-select\LICENSE.txt" />
+    <Content Include="assets\plugins\jquery-multi-select\test\lib\jasmine-1.2.0\jasmine-html.js" />
+    <Content Include="assets\plugins\jquery-multi-select\test\lib\jasmine-1.2.0\jasmine.css" />
+    <Content Include="assets\plugins\jquery-multi-select\test\lib\jasmine-1.2.0\jasmine.js" />
+    <Content Include="assets\plugins\jquery-multi-select\test\lib\jasmine-jquery.js" />
+    <Content Include="assets\plugins\jquery-multi-select\test\SpecRunner.html" />
+    <Content Include="assets\plugins\jquery-multi-select\test\spec\multiSelectSpec.js" />
+    <Content Include="assets\plugins\jquery-multi-select\test\spec\SpecHelper.js" />
+    <Content Include="assets\plugins\jquery-multi-select\test\src\jquery.js" />
+    <Content Include="assets\plugins\jquery-nestable\index.html" />
+    <Content Include="assets\plugins\jquery-nestable\jquery.nestable.css" />
+    <Content Include="assets\plugins\jquery-nestable\jquery.nestable.js" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\allow-page-scroll.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\chaining.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\disable-fade-out.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\dynamic-content.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\height-width.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\index.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\libs\prettify\prettify.css" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\libs\prettify\prettify.js" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\mouse-wheel.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\multiple-elements.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\navigation.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\nested.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\programmatic-scrolling.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\rail.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\scroll-events.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\scrollbar.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\start-position.html" />
+    <Content Include="assets\plugins\jquery-slimscroll\examples\style.css" />
+    <Content Include="assets\plugins\jquery-slimscroll\jquery.slimscroll.js" />
+    <Content Include="assets\plugins\jquery-slimscroll\jquery.slimscroll.min.js" />
+    <Content Include="assets\plugins\jquery-tags-input\example.html" />
+    <Content Include="assets\plugins\jquery-tags-input\jquery.tagsinput.css" />
+    <Content Include="assets\plugins\jquery-tags-input\jquery.tagsinput.js" />
+    <Content Include="assets\plugins\jquery-tags-input\jquery.tagsinput.min.js" />
+    <Content Include="assets\plugins\jquery-tags-input\test\fake_json_endpoint.html" />
+    <Content Include="assets\plugins\jquery-tags-input\test\fake_plaintext_endpoint.html" />
+    <Content Include="assets\plugins\jquery-ui-touch-punch\jquery.ui.touch-punch.js" />
+    <Content Include="assets\plugins\jquery-ui-touch-punch\jquery.ui.touch-punch.min.js" />
+    <Content Include="assets\plugins\jquery-ui\images\animated-overlay.gif" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_diagonals-thick_18_b81900_40x40.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_diagonals-thick_20_666666_40x40.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_flat_10_000000_40x100.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_glass_100_f6f6f6_1x400.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_glass_100_fdf5ce_1x400.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_gloss-wave_35_f6a828_500x100.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_highlight-soft_100_eeeeee_1x100.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-bg_highlight-soft_75_ffe45c_1x100.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_222222_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_228ef1_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_454545_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_888888_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_ef8c08_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_ffd27a_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="assets\plugins\jquery-ui\jquery-ui-1.10.1.custom.css" />
+    <Content Include="assets\plugins\jquery-ui\jquery-ui-1.10.1.custom.min.css" />
+    <Content Include="assets\plugins\jquery-ui\jquery-ui-1.10.1.custom.min.js" />
+    <Content Include="assets\plugins\jquery-ui\jquery-ui-1.10.2.custom.min.js" />
+    <Content Include="assets\plugins\jquery-ui\jquery-ui-1.9.2.custom.min.js" />
+    <Content Include="assets\plugins\jquery-validation\changelog.txt" />
+    <Content Include="assets\plugins\jquery-validation\demo\ajaxSubmit-integration-demo.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\captcha.js" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\images\button.png" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\style.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\css\cmxform.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\css\cmxformTemplate.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\css\core.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\css\reset.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\css\screen.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\custom-messages-data-demo.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\custom-methods-demo.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\dynamic-totals.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\errorcontainer-demo.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\file_input.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\images\bg.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\images\checked.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\images\cmxform-divider.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\images\cmxform-fieldset.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\images\loading.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\images\unchecked.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\index.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\jquerymobile.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\login\images\bg.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\login\images\header1.jpg" />
+    <Content Include="assets\plugins\jquery-validation\demo\login\images\page.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\login\images\required_star.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\login\index.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\login\screen.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\backRequiredGray.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\back_green-fade.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\back_nav_blue.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\blank.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\button-submit.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\favicon.ico" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\help.png" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\left-nav-callout-long.png" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\login-sprite.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\logo_marketo.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\sf.png" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\step1-24.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\step2-24.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\step3-24.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\tab-sprite.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\tab_green.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\time.png" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\toggle.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\images\warning.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\index.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\jquery.maskedinput.js" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\mktSignup.js" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\step2.htm" />
+    <Content Include="assets\plugins\jquery-validation\demo\marketo\stylesheet.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\milk\bg.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\milk\index.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\milk\left_white.png" />
+    <Content Include="assets\plugins\jquery-validation\demo\milk\milk.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\milk\milk.png" />
+    <Content Include="assets\plugins\jquery-validation\demo\milk\right_white.png" />
+    <Content Include="assets\plugins\jquery-validation\demo\multipart\index.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\multipart\js\jquery.maskedinput-1.0.js" />
+    <Content Include="assets\plugins\jquery-validation\demo\multipart\js\ui.accordion.js" />
+    <Content Include="assets\plugins\jquery-validation\demo\multipart\js\ui.core.js" />
+    <Content Include="assets\plugins\jquery-validation\demo\multipart\style.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\radio-checkbox-select-demo.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\tabs\index.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\themerollered.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\tinymce\index.html" />
+    <Content Include="assets\plugins\jquery-validation\demo\tinymce\themes\simple\editor_template.js" />
+    <Content Include="assets\plugins\jquery-validation\demo\tinymce\themes\simple\img\icons.gif" />
+    <Content Include="assets\plugins\jquery-validation\demo\tinymce\themes\simple\langs\en.js" />
+    <Content Include="assets\plugins\jquery-validation\demo\tinymce\themes\simple\skins\default\ui.css" />
+    <Content Include="assets\plugins\jquery-validation\demo\tinymce\tiny_mce.js" />
+    <Content Include="assets\plugins\jquery-validation\dist\additional-methods.js" />
+    <Content Include="assets\plugins\jquery-validation\dist\additional-methods.min.js" />
+    <Content Include="assets\plugins\jquery-validation\dist\jquery.validate.js" />
+    <Content Include="assets\plugins\jquery-validation\dist\jquery.validate.min.js" />
+    <Content Include="assets\plugins\jquery-validation\Gruntfile.js" />
+    <Content Include="assets\plugins\jquery-validation\lib\jquery-1.6.4.js" />
+    <Content Include="assets\plugins\jquery-validation\lib\jquery-1.7.2.js" />
+    <Content Include="assets\plugins\jquery-validation\lib\jquery-1.8.3.js" />
+    <Content Include="assets\plugins\jquery-validation\lib\jquery-1.9.0.js" />
+    <Content Include="assets\plugins\jquery-validation\lib\jquery.form.js" />
+    <Content Include="assets\plugins\jquery-validation\lib\jquery.js" />
+    <Content Include="assets\plugins\jquery-validation\lib\jquery.mockjax.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_ar.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_bg.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_ca.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_cs.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_da.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_de.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_el.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_es.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_et.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_eu.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_fa.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_fi.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_fr.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_he.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_hr.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_hu.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_it.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_ja.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_ka.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_kk.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_ko.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_lt.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_lv.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_my.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_nl.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_no.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_pl.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_pt_BR.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_pt_PT.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_ro.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_ru.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_si.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_sk.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_sl.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_sr.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_sv.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_th.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_tr.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_uk.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_vi.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_zh.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\messages_zh_TW.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\methods_de.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\methods_nl.js" />
+    <Content Include="assets\plugins\jquery-validation\localization\methods_pt.js" />
+    <Content Include="assets\plugins\jquery-validation\test\events.html" />
+    <Content Include="assets\plugins\jquery-validation\test\firebug\errorIcon.png" />
+    <Content Include="assets\plugins\jquery-validation\test\firebug\firebug.css" />
+    <Content Include="assets\plugins\jquery-validation\test\firebug\firebug.html" />
+    <Content Include="assets\plugins\jquery-validation\test\firebug\firebug.js" />
+    <Content Include="assets\plugins\jquery-validation\test\firebug\firebugx.js" />
+    <Content Include="assets\plugins\jquery-validation\test\firebug\infoIcon.png" />
+    <Content Include="assets\plugins\jquery-validation\test\firebug\warningIcon.png" />
+    <Content Include="assets\plugins\jquery-validation\test\index.html" />
+    <Content Include="assets\plugins\jquery-validation\test\jquery.js" />
+    <Content Include="assets\plugins\jquery-validation\test\large.html" />
+    <Content Include="assets\plugins\jquery-validation\test\messages.js" />
+    <Content Include="assets\plugins\jquery-validation\test\methods.js" />
+    <Content Include="assets\plugins\jquery-validation\test\qunit\qunit.css" />
+    <Content Include="assets\plugins\jquery-validation\test\qunit\qunit.js" />
+    <Content Include="assets\plugins\jquery-validation\test\rules.js" />
+    <Content Include="assets\plugins\jquery-validation\test\selects\index.html" />
+    <Content Include="assets\plugins\jquery-validation\test\tabs.html" />
+    <Content Include="assets\plugins\jquery-validation\test\test.js" />
+    <Content Include="assets\plugins\jquery.blockui.min.js" />
+    <Content Include="assets\plugins\jquery.bootpag.min.js" />
+    <Content Include="assets\plugins\jquery.cookie.min.js" />
+    <Content Include="assets\plugins\jquery.input-ip-address-control-1.0.min.js" />
+    <Content Include="assets\plugins\jquery.mockjax.js" />
+    <Content Include="assets\plugins\jquery.pulsate.min.js" />
+    <Content Include="assets\plugins\jquery.pwstrength.bootstrap\GPL-LICENSE.txt" />
+    <Content Include="assets\plugins\jquery.pwstrength.bootstrap\MIT-LICENSE.txt" />
+    <Content Include="assets\plugins\jquery.pwstrength.bootstrap\src\pwstrength.js" />
+    <Content Include="assets\plugins\jquery.pwstrength.bootstrap\test\bootstrap.css" />
+    <Content Include="assets\plugins\jquery.pwstrength.bootstrap\test\index.html" />
+    <Content Include="assets\plugins\jquery.pwstrength.bootstrap\test\pwstrength.js" />
+    <Content Include="assets\plugins\jquery.pwstrength.bootstrap\test\rules.html" />
+    <Content Include="assets\plugins\jquery.sparkline.min.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\data\jquery.vmap.sampledata.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\jquery.vmap.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\jquery.vmap.min.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\jquery.vmap.packed.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\jqvmap.css" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\maps\jquery.vmap.europe.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\maps\jquery.vmap.germany.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\maps\jquery.vmap.russia.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\maps\jquery.vmap.usa.js" />
+    <Content Include="assets\plugins\jqvmap\jqvmap\maps\jquery.vmap.world.js" />
+    <Content Include="assets\plugins\jqvmap\samples\europe.html" />
+    <Content Include="assets\plugins\jqvmap\samples\germany.html" />
+    <Content Include="assets\plugins\jqvmap\samples\multi.html" />
+    <Content Include="assets\plugins\jqvmap\samples\russia.html" />
+    <Content Include="assets\plugins\jqvmap\samples\usa.html" />
+    <Content Include="assets\plugins\jqvmap\samples\world.html" />
+    <Content Include="assets\plugins\moment.min.js" />
+    <Content Include="assets\plugins\respond.min.js" />
+    <Content Include="assets\plugins\select2\select2-spinner.gif" />
+    <Content Include="assets\plugins\select2\select2.css" />
+    <Content Include="assets\plugins\select2\select2.js" />
+    <Content Include="assets\plugins\select2\select2.min.js" />
+    <Content Include="assets\plugins\select2\select2.png" />
+    <Content Include="assets\plugins\select2\select2x2.png" />
+    <Content Include="assets\plugins\select2\select2_locale_ar.js" />
+    <Content Include="assets\plugins\select2\select2_locale_ca.js" />
+    <Content Include="assets\plugins\select2\select2_locale_cs.js" />
+    <Content Include="assets\plugins\select2\select2_locale_da.js" />
+    <Content Include="assets\plugins\select2\select2_locale_de.js" />
+    <Content Include="assets\plugins\select2\select2_locale_el.js" />
+    <Content Include="assets\plugins\select2\select2_locale_es.js" />
+    <Content Include="assets\plugins\select2\select2_locale_et.js" />
+    <Content Include="assets\plugins\select2\select2_locale_eu.js" />
+    <Content Include="assets\plugins\select2\select2_locale_fi.js" />
+    <Content Include="assets\plugins\select2\select2_locale_fr.js" />
+    <Content Include="assets\plugins\select2\select2_locale_gl.js" />
+    <Content Include="assets\plugins\select2\select2_locale_he.js" />
+    <Content Include="assets\plugins\select2\select2_locale_hr.js" />
+    <Content Include="assets\plugins\select2\select2_locale_hu.js" />
+    <Content Include="assets\plugins\select2\select2_locale_id.js" />
+    <Content Include="assets\plugins\select2\select2_locale_is.js" />
+    <Content Include="assets\plugins\select2\select2_locale_it.js" />
+    <Content Include="assets\plugins\select2\select2_locale_ja.js" />
+    <Content Include="assets\plugins\select2\select2_locale_ko.js" />
+    <Content Include="assets\plugins\select2\select2_locale_lt.js" />
+    <Content Include="assets\plugins\select2\select2_locale_lv.js" />
+    <Content Include="assets\plugins\select2\select2_locale_mk.js" />
+    <Content Include="assets\plugins\select2\select2_locale_nl.js" />
+    <Content Include="assets\plugins\select2\select2_locale_no.js" />
+    <Content Include="assets\plugins\select2\select2_locale_pl.js" />
+    <Content Include="assets\plugins\select2\select2_locale_pt-BR.js" />
+    <Content Include="assets\plugins\select2\select2_locale_pt-PT.js" />
+    <Content Include="assets\plugins\select2\select2_locale_ro.js" />
+    <Content Include="assets\plugins\select2\select2_locale_ru.js" />
+    <Content Include="assets\plugins\select2\select2_locale_sk.js" />
+    <Content Include="assets\plugins\select2\select2_locale_sv.js" />
+    <Content Include="assets\plugins\select2\select2_locale_tr.js" />
+    <Content Include="assets\plugins\select2\select2_locale_ua.js" />
+    <Content Include="assets\plugins\select2\select2_locale_vi.js" />
+    <Content Include="assets\plugins\select2\select2_locale_zh-CN.js" />
+    <Content Include="assets\plugins\select2\select2_locale_zh-TW.js" />
+    <Content Include="assets\plugins\select2\select2_metro.css" />
+    <Content Include="assets\scripts\app.js" />
+    <Content Include="assets\scripts\calendar.js" />
+    <Content Include="assets\scripts\charts.js" />
+    <Content Include="assets\scripts\coming-soon.js" />
+    <Content Include="assets\scripts\contact-us.js" />
+    <Content Include="assets\scripts\form-components.js" />
+    <Content Include="assets\scripts\form-editable.js" />
+    <Content Include="assets\scripts\form-fileupload.js" />
+    <Content Include="assets\scripts\form-image-crop.js" />
+    <Content Include="assets\scripts\form-samples.js" />
+    <Content Include="assets\scripts\form-validation.js" />
+    <Content Include="assets\scripts\form-wizard.js" />
+    <Content Include="assets\scripts\gallery.js" />
+    <Content Include="assets\scripts\inbox.js" />
+    <Content Include="assets\scripts\index.js" />
+    <Content Include="assets\scripts\lock.js" />
+    <Content Include="assets\scripts\login-soft.js" />
+    <Content Include="assets\scripts\login.js" />
+    <Content Include="assets\scripts\maps-google.js" />
+    <Content Include="assets\scripts\maps-vector.js" />
+    <Content Include="assets\scripts\portlet-draggable.js" />
+    <Content Include="assets\scripts\search.js" />
+    <Content Include="assets\scripts\table-advanced.js" />
+    <Content Include="assets\scripts\table-editable.js" />
+    <Content Include="assets\scripts\table-managed.js" />
+    <Content Include="assets\scripts\tasks.js" />
+    <Content Include="assets\scripts\ui-general.js" />
+    <Content Include="assets\scripts\ui-jqueryui.js" />
+    <Content Include="assets\scripts\ui-modals.js" />
+    <Content Include="assets\scripts\ui-nestable.js" />
+    <Content Include="assets\scripts\ui-sliders.js" />
+    <Content Include="assets\scripts\ui-tree.js" />
+    <Content Include="AttendanceAndSalary.aspx" />
+    <Content Include="BedsStatus.aspx" />
+    <Content Include="BookingAndLegder.aspx" />
+    <Content Include="CKeditor.aspx" />
+    <Content Include="CKeditor\adapters\jquery.js" />
+    <Content Include="CKeditor\build-config.js" />
+    <Content Include="CKeditor\ckeditor.js" />
+    <Content Include="CKeditor\config.js" />
+    <Content Include="CKeditor\contents.css" />
+    <Content Include="CKeditor\lang\af.js" />
+    <Content Include="CKeditor\lang\ar.js" />
+    <Content Include="CKeditor\lang\az.js" />
+    <Content Include="CKeditor\lang\bg.js" />
+    <Content Include="CKeditor\lang\bn.js" />
+    <Content Include="CKeditor\lang\bs.js" />
+    <Content Include="CKeditor\lang\ca.js" />
+    <Content Include="CKeditor\lang\cs.js" />
+    <Content Include="CKeditor\lang\cy.js" />
+    <Content Include="CKeditor\lang\da.js" />
+    <Content Include="CKeditor\lang\de-ch.js" />
+    <Content Include="CKeditor\lang\de.js" />
+    <Content Include="CKeditor\lang\el.js" />
+    <Content Include="CKeditor\lang\en-au.js" />
+    <Content Include="CKeditor\lang\en-ca.js" />
+    <Content Include="CKeditor\lang\en-gb.js" />
+    <Content Include="CKeditor\lang\en.js" />
+    <Content Include="CKeditor\lang\eo.js" />
+    <Content Include="CKeditor\lang\es-mx.js" />
+    <Content Include="CKeditor\lang\es.js" />
+    <Content Include="CKeditor\lang\et.js" />
+    <Content Include="CKeditor\lang\eu.js" />
+    <Content Include="CKeditor\lang\fa.js" />
+    <Content Include="CKeditor\lang\fi.js" />
+    <Content Include="CKeditor\lang\fo.js" />
+    <Content Include="CKeditor\lang\fr-ca.js" />
+    <Content Include="CKeditor\lang\fr.js" />
+    <Content Include="CKeditor\lang\gl.js" />
+    <Content Include="CKeditor\lang\gu.js" />
+    <Content Include="CKeditor\lang\he.js" />
+    <Content Include="CKeditor\lang\hi.js" />
+    <Content Include="CKeditor\lang\hr.js" />
+    <Content Include="CKeditor\lang\hu.js" />
+    <Content Include="CKeditor\lang\id.js" />
+    <Content Include="CKeditor\lang\is.js" />
+    <Content Include="CKeditor\lang\it.js" />
+    <Content Include="CKeditor\lang\ja.js" />
+    <Content Include="CKeditor\lang\ka.js" />
+    <Content Include="CKeditor\lang\km.js" />
+    <Content Include="CKeditor\lang\ko.js" />
+    <Content Include="CKeditor\lang\ku.js" />
+    <Content Include="CKeditor\lang\lt.js" />
+    <Content Include="CKeditor\lang\lv.js" />
+    <Content Include="CKeditor\lang\mk.js" />
+    <Content Include="CKeditor\lang\mn.js" />
+    <Content Include="CKeditor\lang\ms.js" />
+    <Content Include="CKeditor\lang\nb.js" />
+    <Content Include="CKeditor\lang\nl.js" />
+    <Content Include="CKeditor\lang\no.js" />
+    <Content Include="CKeditor\lang\oc.js" />
+    <Content Include="CKeditor\lang\pl.js" />
+    <Content Include="CKeditor\lang\pt-br.js" />
+    <Content Include="CKeditor\lang\pt.js" />
+    <Content Include="CKeditor\lang\ro.js" />
+    <Content Include="CKeditor\lang\ru.js" />
+    <Content Include="CKeditor\lang\si.js" />
+    <Content Include="CKeditor\lang\sk.js" />
+    <Content Include="CKeditor\lang\sl.js" />
+    <Content Include="CKeditor\lang\sq.js" />
+    <Content Include="CKeditor\lang\sr-latn.js" />
+    <Content Include="CKeditor\lang\sr.js" />
+    <Content Include="CKeditor\lang\sv.js" />
+    <Content Include="CKeditor\lang\th.js" />
+    <Content Include="CKeditor\lang\tr.js" />
+    <Content Include="CKeditor\lang\tt.js" />
+    <Content Include="CKeditor\lang\ug.js" />
+    <Content Include="CKeditor\lang\uk.js" />
+    <Content Include="CKeditor\lang\vi.js" />
+    <Content Include="CKeditor\lang\zh-cn.js" />
+    <Content Include="CKeditor\lang\zh.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\a11yhelp.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\af.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\ar.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\az.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\bg.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\ca.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\cs.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\cy.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\da.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\de-ch.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\de.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\el.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\en-au.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\en-gb.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\en.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\eo.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\es-mx.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\es.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\et.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\eu.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\fa.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\fi.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\fo.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\fr-ca.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\fr.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\gl.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\gu.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\he.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\hi.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\hr.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\hu.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\id.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\it.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\ja.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\km.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\ko.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\ku.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\lt.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\lv.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\mk.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\mn.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\nb.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\nl.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\no.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\oc.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\pl.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\pt-br.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\pt.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\ro.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\ru.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\si.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\sk.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\sl.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\sq.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\sr-latn.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\sr.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\sv.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\th.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\tr.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\tt.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\ug.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\uk.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\vi.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\zh-cn.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\zh.js" />
+    <Content Include="CKeditor\plugins\a11yhelp\dialogs\lang\_translationstatus.txt" />
+    <Content Include="CKeditor\plugins\about\dialogs\about.js" />
+    <Content Include="CKeditor\plugins\about\dialogs\hidpi\logo_ckeditor.png" />
+    <Content Include="CKeditor\plugins\about\dialogs\logo_ckeditor.png" />
+    <Content Include="CKeditor\plugins\dialog\dialogDefinition.js" />
+    <Content Include="CKeditor\plugins\icons.png" />
+    <Content Include="CKeditor\plugins\icons_hidpi.png" />
+    <Content Include="CKeditor\plugins\image\dialogs\image.js" />
+    <Content Include="CKeditor\plugins\image\images\noimage.png" />
+    <Content Include="CKeditor\plugins\link\dialogs\anchor.js" />
+    <Content Include="CKeditor\plugins\link\dialogs\link.js" />
+    <Content Include="CKeditor\plugins\link\images\anchor.png" />
+    <Content Include="CKeditor\plugins\link\images\hidpi\anchor.png" />
+    <Content Include="CKeditor\plugins\magicline\images\hidpi\icon-rtl.png" />
+    <Content Include="CKeditor\plugins\magicline\images\hidpi\icon.png" />
+    <Content Include="CKeditor\plugins\magicline\images\icon-rtl.png" />
+    <Content Include="CKeditor\plugins\magicline\images\icon.png" />
+    <Content Include="CKeditor\plugins\pastefromword\filter\default.js" />
+    <Content Include="CKeditor\plugins\scayt\dialogs\dialog.css" />
+    <Content Include="CKeditor\plugins\scayt\dialogs\options.js" />
+    <Content Include="CKeditor\plugins\scayt\dialogs\toolbar.css" />
+    <Content Include="CKeditor\plugins\scayt\skins\moono-lisa\scayt.css" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\af.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\ar.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\az.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\bg.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\ca.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\cs.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\cy.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\da.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\de-ch.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\de.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\el.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\en-au.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\en-ca.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\en-gb.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\en.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\eo.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\es-mx.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\es.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\et.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\eu.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\fa.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\fi.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\fr-ca.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\fr.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\gl.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\he.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\hr.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\hu.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\id.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\it.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\ja.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\km.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\ko.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\ku.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\lt.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\lv.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\nb.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\nl.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\no.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\oc.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\pl.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\pt-br.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\pt.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\ro.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\ru.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\si.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\sk.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\sl.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\sq.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\sv.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\th.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\tr.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\tt.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\ug.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\uk.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\vi.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\zh-cn.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\zh.js" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\lang\_translationstatus.txt" />
+    <Content Include="CKeditor\plugins\specialchar\dialogs\specialchar.js" />
+    <Content Include="CKeditor\plugins\tableselection\styles\tableselection.css" />
+    <Content Include="CKeditor\plugins\tabletools\dialogs\tableCell.js" />
+    <Content Include="CKeditor\plugins\table\dialogs\table.js" />
+    <Content Include="CKeditor\plugins\widget\images\handle.png" />
+    <Content Include="CKeditor\plugins\wsc\dialogs\ciframe.html" />
+    <Content Include="CKeditor\plugins\wsc\dialogs\tmpFrameset.html" />
+    <Content Include="CKeditor\plugins\wsc\dialogs\wsc.css" />
+    <Content Include="CKeditor\plugins\wsc\dialogs\wsc.js" />
+    <Content Include="CKeditor\plugins\wsc\dialogs\wsc_ie.js" />
+    <Content Include="CKeditor\plugins\wsc\skins\moono-lisa\wsc.css" />
+    <Content Include="CKeditor\samples\css\samples.css" />
+    <Content Include="CKeditor\samples\img\github-top.png" />
+    <Content Include="CKeditor\samples\img\header-bg.png" />
+    <Content Include="CKeditor\samples\img\header-separator.png" />
+    <Content Include="CKeditor\samples\img\logo.png" />
+    <Content Include="CKeditor\samples\img\navigation-tip.png" />
+    <Content Include="CKeditor\samples\index.html" />
+    <Content Include="CKeditor\samples\js\sample.js" />
+    <Content Include="CKeditor\samples\js\sf.js" />
+    <Content Include="CKeditor\samples\old\ajax.html" />
+    <Content Include="CKeditor\samples\old\api.html" />
+    <Content Include="CKeditor\samples\old\appendto.html" />
+    <Content Include="CKeditor\samples\old\assets\inlineall\logo.png" />
+    <Content Include="CKeditor\samples\old\assets\outputxhtml\outputxhtml.css" />
+    <Content Include="CKeditor\samples\old\assets\sample.jpg" />
+    <Content Include="CKeditor\samples\old\assets\uilanguages\languages.js" />
+    <Content Include="CKeditor\samples\old\datafiltering.html" />
+    <Content Include="CKeditor\samples\old\dialog\assets\my_dialog.js" />
+    <Content Include="CKeditor\samples\old\dialog\dialog.html" />
+    <Content Include="CKeditor\samples\old\divreplace.html" />
+    <Content Include="CKeditor\samples\old\enterkey\enterkey.html" />
+    <Content Include="CKeditor\samples\old\htmlwriter\assets\outputforflash\outputforflash.swf" />
+    <Content Include="CKeditor\samples\old\htmlwriter\assets\outputforflash\swfobject.js" />
+    <Content Include="CKeditor\samples\old\htmlwriter\outputforflash.html" />
+    <Content Include="CKeditor\samples\old\htmlwriter\outputhtml.html" />
+    <Content Include="CKeditor\samples\old\index.html" />
+    <Content Include="CKeditor\samples\old\inlineall.html" />
+    <Content Include="CKeditor\samples\old\inlinebycode.html" />
+    <Content Include="CKeditor\samples\old\inlinetextarea.html" />
+    <Content Include="CKeditor\samples\old\jquery.html" />
+    <Content Include="CKeditor\samples\old\magicline\magicline.html" />
+    <Content Include="CKeditor\samples\old\readonly.html" />
+    <Content Include="CKeditor\samples\old\replacebyclass.html" />
+    <Content Include="CKeditor\samples\old\replacebycode.html" />
+    <Content Include="CKeditor\samples\old\sample.css" />
+    <Content Include="CKeditor\samples\old\sample.js" />
+    <Content Include="CKeditor\samples\old\tabindex.html" />
+    <Content Include="CKeditor\samples\old\toolbar\toolbar.html" />
+    <Content Include="CKeditor\samples\old\uicolor.html" />
+    <Content Include="CKeditor\samples\old\uilanguages.html" />
+    <Content Include="CKeditor\samples\old\wysiwygarea\fullpage.html" />
+    <Content Include="CKeditor\samples\old\xhtmlstyle.html" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\css\fontello.css" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\font\fontello.svg" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\font\LICENSE.txt" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\index.html" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\js\abstracttoolbarmodifier.js" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\js\fulltoolbareditor.js" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\js\toolbarmodifier.js" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\js\toolbartextmodifier.js" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.css" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\lib\codemirror\codemirror.js" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\lib\codemirror\javascript.js" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\lib\codemirror\neo.css" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.css" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\lib\codemirror\show-hint.js" />
+    <Content Include="CKeditor\skins\moono-lisa\dialog.css" />
+    <Content Include="CKeditor\skins\moono-lisa\dialog_ie.css" />
+    <Content Include="CKeditor\skins\moono-lisa\dialog_ie8.css" />
+    <Content Include="CKeditor\skins\moono-lisa\dialog_iequirks.css" />
+    <Content Include="CKeditor\skins\moono-lisa\editor.css" />
+    <Content Include="CKeditor\skins\moono-lisa\editor_gecko.css" />
+    <Content Include="CKeditor\skins\moono-lisa\editor_ie.css" />
+    <Content Include="CKeditor\skins\moono-lisa\editor_ie8.css" />
+    <Content Include="CKeditor\skins\moono-lisa\editor_iequirks.css" />
+    <Content Include="CKeditor\skins\moono-lisa\icons.png" />
+    <Content Include="CKeditor\skins\moono-lisa\icons_hidpi.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\arrow.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\close.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\hidpi\close.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\hidpi\lock-open.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\hidpi\lock.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\hidpi\refresh.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\lock-open.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\lock.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\refresh.png" />
+    <Content Include="CKeditor\skins\moono-lisa\images\spinner.gif" />
+    <Content Include="CKeditor\styles.js" />
+    <Content Include="CollectionList.aspx" />
+    <Content Include="CompanyDetail.aspx" />
+    <Content Include="CompanyRate.aspx" />
+    <Content Include="Complaints.aspx" />
+    <Content Include="Content\bootstrap-datepicker.css" />
+    <Content Include="Content\bootstrap-datepicker.min.css" />
+    <Content Include="Content\bootstrap-datepicker.standalone.css" />
+    <Content Include="Content\bootstrap-datepicker.standalone.min.css" />
+    <Content Include="Content\bootstrap-datepicker3.css" />
+    <Content Include="Content\bootstrap-datepicker3.min.css" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.css" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.min.css" />
+    <Content Include="Content\bootstrap-datetimepicker.css" />
+    <Content Include="Content\bootstrap-datetimepicker.min.css" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\Scripts\bootstrap-datepicker.js" />
+    <Content Include="Content\Scripts\bootstrap-datepicker.min.js" />
+    <Content Include="Content\Scripts\bootstrap-datetimepicker.js" />
+    <Content Include="Content\Scripts\bootstrap-datetimepicker.min.js" />
+    <Content Include="Content\Scripts\bootstrap.js" />
+    <Content Include="Content\Scripts\bootstrap.min.js" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <Content Include="Content\bootstrap-datepicker3.standalone.css.map" />
+    <Content Include="Content\bootstrap-datepicker3.css.map" />
+    <Content Include="Content\bootstrap-datepicker.standalone.css.map" />
+    <Content Include="Content\bootstrap-datepicker.css.map" />
+    <None Include="Content\Scripts\jquery-1.9.1.intellisense.js" />
+    <Content Include="Content\Scripts\jquery-1.9.1.js" />
+    <Content Include="Content\Scripts\jquery-1.9.1.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker-en-CA.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ar-tn.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ar.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.az.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.bg.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.bn.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.br.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.bs.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ca.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.cs.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.cy.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.da.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.de.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.el.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.en-AU.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.en-GB.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.en-IE.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.en-NZ.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.en-ZA.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.eo.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.es.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.et.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.eu.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.fa.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.fi.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.fo.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.fr-CH.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.fr.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.gl.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.he.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.hi.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.hr.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.hu.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.hy.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.id.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.is.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.it-CH.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.it.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ja.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ka.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.kh.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.kk.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.km.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ko.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.kr.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.lt.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.lv.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.me.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.mk.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.mn.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ms.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.nb.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.nl-BE.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.nl.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.no.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.oc.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.pl.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.pt-BR.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.pt.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ro.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.rs-latin.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.rs.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ru.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.si.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.sk.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.sl.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.sq.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.sr-latin.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.sr.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.sv.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.sw.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.ta.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.tg.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.th.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.tr.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.uk.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.uz-cyrl.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.uz-latn.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.vi.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.zh-CN.min.js" />
+    <Content Include="Content\Scripts\locales\bootstrap-datepicker.zh-TW.min.js" />
+    <Content Include="Content\Scripts\moment-with-locales.js" />
+    <Content Include="Content\Scripts\moment-with-locales.min.js" />
+    <Content Include="Content\Scripts\moment.js" />
+    <Content Include="Content\Scripts\moment.min.js" />
+    <Content Include="css\AdminLTE.css" />
+    <Content Include="css\bootstrap-slider\slider.css" />
+    <Content Include="css\bootstrap-wysihtml5\bootstrap3-wysihtml5.css" />
+    <Content Include="css\bootstrap-wysihtml5\bootstrap3-wysihtml5.min.css" />
+    <Content Include="css\bootstrap.css" />
+    <Content Include="css\bootstrap.min.css" />
+    <Content Include="css\colorpicker\bootstrap-colorpicker.css" />
+    <Content Include="css\colorpicker\bootstrap-colorpicker.min.css" />
+    <Content Include="css\datatables\dataTables.bootstrap.css" />
+    <Content Include="css\datatables\images\sort_asc.png" />
+    <Content Include="css\datatables\images\sort_asc_disabled.png" />
+    <Content Include="css\datatables\images\sort_both.png" />
+    <Content Include="css\datatables\images\sort_desc.png" />
+    <Content Include="css\datatables\images\sort_desc_disabled.png" />
+    <Content Include="css\daterangepicker\daterangepicker-bs3.css" />
+    <Content Include="css\font-awesome.css" />
+    <Content Include="css\font-awesome.min.css" />
+    <Content Include="css\fullcalendar\fullcalendar.css" />
+    <Content Include="css\fullcalendar\fullcalendar.print.css" />
+    <Content Include="css\iCheck\all.css" />
+    <Content Include="css\iCheck\flat\aero%402x.png" />
+    <Content Include="css\iCheck\flat\aero.css" />
+    <Content Include="css\iCheck\flat\aero.png" />
+    <Content Include="css\iCheck\flat\blue%402x.png" />
+    <Content Include="css\iCheck\flat\blue.css" />
+    <Content Include="css\iCheck\flat\blue.png" />
+    <Content Include="css\iCheck\flat\flat%402x.png" />
+    <Content Include="css\iCheck\flat\flat.css" />
+    <Content Include="css\iCheck\flat\flat.png" />
+    <Content Include="css\iCheck\flat\green%402x.png" />
+    <Content Include="css\iCheck\flat\green.css" />
+    <Content Include="css\iCheck\flat\green.png" />
+    <Content Include="css\iCheck\flat\grey%402x.png" />
+    <Content Include="css\iCheck\flat\grey.css" />
+    <Content Include="css\iCheck\flat\grey.png" />
+    <Content Include="css\iCheck\flat\orange%402x.png" />
+    <Content Include="css\iCheck\flat\orange.css" />
+    <Content Include="css\iCheck\flat\orange.png" />
+    <Content Include="css\iCheck\flat\pink%402x.png" />
+    <Content Include="css\iCheck\flat\pink.css" />
+    <Content Include="css\iCheck\flat\pink.png" />
+    <Content Include="css\iCheck\flat\purple%402x.png" />
+    <Content Include="css\iCheck\flat\purple.css" />
+    <Content Include="css\iCheck\flat\purple.png" />
+    <Content Include="css\iCheck\flat\red%402x.png" />
+    <Content Include="css\iCheck\flat\red.css" />
+    <Content Include="css\iCheck\flat\red.png" />
+    <Content Include="css\iCheck\flat\yellow%402x.png" />
+    <Content Include="css\iCheck\flat\yellow.css" />
+    <Content Include="css\iCheck\flat\yellow.png" />
+    <Content Include="css\iCheck\flat\_all.css" />
+    <Content Include="css\iCheck\futurico\futurico%402x.png" />
+    <Content Include="css\iCheck\futurico\futurico.css" />
+    <Content Include="css\iCheck\futurico\futurico.png" />
+    <Content Include="css\iCheck\line\aero.css" />
+    <Content Include="css\iCheck\line\blue.css" />
+    <Content Include="css\iCheck\line\green.css" />
+    <Content Include="css\iCheck\line\grey.css" />
+    <Content Include="css\iCheck\line\line%402x.png" />
+    <Content Include="css\iCheck\line\line.css" />
+    <Content Include="css\iCheck\line\line.png" />
+    <Content Include="css\iCheck\line\orange.css" />
+    <Content Include="css\iCheck\line\pink.css" />
+    <Content Include="css\iCheck\line\purple.css" />
+    <Content Include="css\iCheck\line\red.css" />
+    <Content Include="css\iCheck\line\yellow.css" />
+    <Content Include="css\iCheck\line\_all.css" />
+    <Content Include="css\iCheck\minimal\aero%402x.png" />
+    <Content Include="css\iCheck\minimal\aero.css" />
+    <Content Include="css\iCheck\minimal\aero.png" />
+    <Content Include="css\iCheck\minimal\blue%402x.png" />
+    <Content Include="css\iCheck\minimal\blue.css" />
+    <Content Include="css\iCheck\minimal\blue.png" />
+    <Content Include="css\iCheck\minimal\green%402x.png" />
+    <Content Include="css\iCheck\minimal\green.css" />
+    <Content Include="css\iCheck\minimal\green.png" />
+    <Content Include="css\iCheck\minimal\grey%402x.png" />
+    <Content Include="css\iCheck\minimal\grey.css" />
+    <Content Include="css\iCheck\minimal\grey.png" />
+    <Content Include="css\iCheck\minimal\minimal%402x.png" />
+    <Content Include="css\iCheck\minimal\minimal.css" />
+    <Content Include="css\iCheck\minimal\minimal.png" />
+    <Content Include="css\iCheck\minimal\orange%402x.png" />
+    <Content Include="css\iCheck\minimal\orange.css" />
+    <Content Include="css\iCheck\minimal\orange.png" />
+    <Content Include="css\iCheck\minimal\pink%402x.png" />
+    <Content Include="css\iCheck\minimal\pink.css" />
+    <Content Include="css\iCheck\minimal\pink.png" />
+    <Content Include="css\iCheck\minimal\purple%402x.png" />
+    <Content Include="css\iCheck\minimal\purple.css" />
+    <Content Include="css\iCheck\minimal\purple.png" />
+    <Content Include="css\iCheck\minimal\red%402x.png" />
+    <Content Include="css\iCheck\minimal\red.css" />
+    <Content Include="css\iCheck\minimal\red.png" />
+    <Content Include="css\iCheck\minimal\yellow%402x.png" />
+    <Content Include="css\iCheck\minimal\yellow.css" />
+    <Content Include="css\iCheck\minimal\yellow.png" />
+    <Content Include="css\iCheck\minimal\_all.css" />
+    <Content Include="css\iCheck\polaris\polaris%402x.png" />
+    <Content Include="css\iCheck\polaris\polaris.css" />
+    <Content Include="css\iCheck\polaris\polaris.png" />
+    <Content Include="css\iCheck\square\aero%402x.png" />
+    <Content Include="css\iCheck\square\aero.css" />
+    <Content Include="css\iCheck\square\aero.png" />
+    <Content Include="css\iCheck\square\blue%402x.png" />
+    <Content Include="css\iCheck\square\blue.css" />
+    <Content Include="css\iCheck\square\blue.png" />
+    <Content Include="css\iCheck\square\green%402x.png" />
+    <Content Include="css\iCheck\square\green.css" />
+    <Content Include="css\iCheck\square\green.png" />
+    <Content Include="css\iCheck\square\grey%402x.png" />
+    <Content Include="css\iCheck\square\grey.css" />
+    <Content Include="css\iCheck\square\grey.png" />
+    <Content Include="css\iCheck\square\orange%402x.png" />
+    <Content Include="css\iCheck\square\orange.css" />
+    <Content Include="css\iCheck\square\orange.png" />
+    <Content Include="css\iCheck\square\pink%402x.png" />
+    <Content Include="css\iCheck\square\pink.css" />
+    <Content Include="css\iCheck\square\pink.png" />
+    <Content Include="css\iCheck\square\purple%402x.png" />
+    <Content Include="css\iCheck\square\purple.css" />
+    <Content Include="css\iCheck\square\purple.png" />
+    <Content Include="css\iCheck\square\red%402x.png" />
+    <Content Include="css\iCheck\square\red.css" />
+    <Content Include="css\iCheck\square\red.png" />
+    <Content Include="css\iCheck\square\square%402x.png" />
+    <Content Include="css\iCheck\square\square.css" />
+    <Content Include="css\iCheck\square\square.png" />
+    <Content Include="css\iCheck\square\yellow%402x.png" />
+    <Content Include="css\iCheck\square\yellow.css" />
+    <Content Include="css\iCheck\square\yellow.png" />
+    <Content Include="css\iCheck\square\_all.css" />
+    <Content Include="css\images\animated-overlay.gif" />
+    <Content Include="css\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="css\images\ui-bg_flat_55_fbec88_40x100.png" />
+    <Content Include="css\images\ui-bg_glass_75_d0e5f5_1x400.png" />
+    <Content Include="css\images\ui-bg_glass_85_dfeffc_1x400.png" />
+    <Content Include="css\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="css\images\ui-bg_gloss-wave_55_5c9ccc_500x100.png" />
+    <Content Include="css\images\ui-bg_inset-hard_100_f5f8f9_1x100.png" />
+    <Content Include="css\images\ui-bg_inset-hard_100_fcfdfd_1x100.png" />
+    <Content Include="css\images\ui-icons_217bc0_256x240.png" />
+    <Content Include="css\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="css\images\ui-icons_469bdd_256x240.png" />
+    <Content Include="css\images\ui-icons_6da8d5_256x240.png" />
+    <Content Include="css\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="css\images\ui-icons_d8e7f3_256x240.png" />
+    <Content Include="css\images\ui-icons_f9bd01_256x240.png" />
+    <Content Include="css\ionicons.css" />
+    <Content Include="css\ionicons.min.css" />
+    <Content Include="css\ionslider\ion.rangeSlider.css" />
+    <Content Include="css\ionslider\ion.rangeSlider.skinFlat.css" />
+    <Content Include="css\ionslider\ion.rangeSlider.skinNice.css" />
+    <Content Include="css\jQueryUI\images\animated-overlay.gif" />
+    <Content Include="css\jQueryUI\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="css\jQueryUI\images\ui-bg_flat_100_e6e7e8_40x100.png" />
+    <Content Include="css\jQueryUI\images\ui-bg_flat_100_f56954_40x100.png" />
+    <Content Include="css\jQueryUI\images\ui-bg_flat_55_f39c12_40x100.png" />
+    <Content Include="css\jQueryUI\images\ui-bg_flat_65_ffffff_40x100.png" />
+    <Content Include="css\jQueryUI\images\ui-bg_flat_75_dadada_40x100.png" />
+    <Content Include="css\jQueryUI\images\ui-bg_flat_75_e6e6e6_40x100.png" />
+    <Content Include="css\jQueryUI\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="css\jQueryUI\images\ui-icons_222222_256x240.png" />
+    <Content Include="css\jQueryUI\images\ui-icons_454545_256x240.png" />
+    <Content Include="css\jQueryUI\images\ui-icons_888888_256x240.png" />
+    <Content Include="css\jQueryUI\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="css\jQueryUI\jquery-ui-1.10.3.custom.css" />
+    <Content Include="css\jQueryUI\jquery-ui-1.10.3.custom.min.css" />
+    <Content Include="css\jvectormap\jquery-jvectormap-1.2.2.css" />
+    <Content Include="css\morris\morris.css" />
+    <Content Include="css\timepicker\bootstrap-timepicker.css" />
+    <Content Include="css\timepicker\bootstrap-timepicker.min.css" />
+    <Content Include="CurrentRecordVacatedList.aspx" />
+    <Content Include="Dashboard.aspx" />
+    <Content Include="DayBook.aspx" />
+    <Content Include="DayReport.aspx" />
+    <Content Include="Discount.aspx" />
+    <Content Include="Edit_Owner.aspx" />
+    <Content Include="Edit_TenantList.aspx" />
+    <Content Include="ElectricityUsageAccount.aspx" />
+    <Content Include="EnrollmentPrint.aspx" />
+    <Content Include="Expanse.aspx" />
+    <Content Include="ExpansesMaster.aspx" />
+    <Content Include="fonts\fontawesome-webfont.svg" />
+    <Content Include="fonts\ionicons.svg" />
+    <Content Include="FutureRenewalsReport.aspx" />
+    <Content Include="FutureVacatingReport.aspx" />
+    <Content Include="JoiningReport.aspx" />
+    <Content Include="LeasesMoreDetails.aspx" />
+    <Content Include="LeaveMaster.aspx" />
+    <Content Include="login.aspx" />
+    <Content Include="NewJoining.aspx" />
+    <Content Include="Notice.aspx" />
+    <Content Include="NoticeMaster.aspx" />
+    <Content Include="OtherPassageCreation.aspx" />
+    <Content Include="Owner.aspx" />
+    <Content Include="pages\calendar.html" />
+    <Content Include="pages\charts\empty.html" />
+    <Content Include="pages\charts\flot.html" />
+    <Content Include="pages\charts\inline.html" />
+    <Content Include="pages\charts\morris.html" />
+    <Content Include="pages\empty.html" />
+    <Content Include="pages\examples\404.html" />
+    <Content Include="pages\examples\500.html" />
+    <Content Include="pages\examples\blank.html" />
+    <Content Include="pages\examples\invoice.html" />
+    <Content Include="pages\examples\lockscreen.html" />
+    <Content Include="pages\examples\login.html" />
+    <Content Include="pages\examples\register.html" />
+    <Content Include="pages\forms\advanced.html" />
+    <Content Include="pages\forms\editors.html" />
+    <Content Include="pages\forms\empty.html" />
+    <Content Include="pages\forms\general.html" />
+    <Content Include="pages\mailbox.html" />
+    <Content Include="pages\tables\data.html" />
+    <Content Include="pages\tables\empty.html" />
+    <Content Include="pages\tables\simple.html" />
+    <Content Include="pages\UI\buttons.html" />
+    <Content Include="pages\UI\empty.html" />
+    <Content Include="pages\UI\general.html" />
+    <Content Include="pages\UI\icons.html" />
+    <Content Include="pages\UI\jquery-ui.html" />
+    <Content Include="pages\UI\sliders.html" />
+    <Content Include="pages\UI\timeline.html" />
+    <Content Include="pages\widgets.html" />
+    <Content Include="Passbook.aspx" />
+    <Content Include="PaymentDetail.aspx" />
+    <Content Include="PaymentReceipt.aspx" />
+    <Content Include="PaymentsCollection.aspx" />
+    <Content Include="PoliceVerification.aspx" />
+    <Content Include="PreviousBalance.aspx" />
+    <Content Include="RevenueReport.aspx" />
+    <Content Include="RoomEntry.aspx" />
+    <Content Include="Roomrate.aspx" />
+    <Content Include="RoomType.aspx" />
+    <Content Include="Scripts\bootstrap-datepicker.js" />
+    <Content Include="Scripts\bootstrap-datepicker.min.js" />
+    <Content Include="Scripts\bootstrap-datetimepicker.js" />
+    <Content Include="Scripts\bootstrap-datetimepicker.min.js" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <None Include="Scripts\jquery-3.7.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.1.js" />
+    <Content Include="Scripts\jquery-3.7.1.min.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker-en-CA.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ar-tn.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ar.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.az.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.bg.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.bn.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.br.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.bs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ca.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.cs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.cy.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.da.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.de.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.el.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-AU.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-GB.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-IE.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-NZ.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.en-ZA.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.eo.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.es.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.et.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.eu.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fa.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fi.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fo.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fr-CH.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.fr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.gl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.he.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hi.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hu.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.hy.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.id.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.is.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.it-CH.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.it.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ja.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ka.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kh.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.km.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ko.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.kr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.lt.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.lv.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.me.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.mk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.mn.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ms.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nb.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nl-BE.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.nl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.no.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.oc.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pt-BR.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.pt.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ro.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.rs-latin.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.rs.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ru.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.si.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sq.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sr-latin.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sv.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.sw.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.ta.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.tg.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.th.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.tr.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.uk.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.uz-cyrl.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.uz-latn.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.vi.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.zh-CN.min.js" />
+    <Content Include="Scripts\locales\bootstrap-datepicker.zh-TW.min.js" />
+    <Content Include="Scripts\moment-with-locales.js" />
+    <Content Include="Scripts\moment-with-locales.min.js" />
+    <Content Include="Scripts\moment.js" />
+    <Content Include="Scripts\moment.min.js" />
+    <Content Include="SecurityDetail.aspx" />
+    <Content Include="SecurityPassbook.aspx" />
+    <Content Include="showAttendanceAndSalary.aspx" />
+    <Content Include="ShowBedStatus.aspx" />
+    <Content Include="ShowComplaints.aspx" />
+    <Content Include="ShowTenants.aspx" />
+    <Content Include="ShowTenantSecurity.aspx" />
+    <Content Include="TenantJoining.aspx" />
+    <Content Include="TenantList.aspx" />
+    <Content Include="TermCondition.aspx" />
+    <Content Include="uploade\01146847fde94bc7ae107ed3d0ab7673.jpeg" />
+    <Content Include="uploade\04e7ae99e08b4bbb8a6540eea09a2e0e.jpg" />
+    <Content Include="uploade\05a5b40e227e413a970cdf7e8f970f76.jpg" />
+    <Content Include="uploade\0c2ee7d71a03403dbb747b4c73bf2e13.jpeg" />
+    <Content Include="uploade\0c2ee7d71a03403dbb747b4c73bf2e13.jpg" />
+    <Content Include="uploade\0c2ee7d71a03403dbb747b4c73bf2e13.png" />
+    <Content Include="uploade\0c30bbb7d1e24599967322ccc56c4c05.png" />
+    <Content Include="uploade\11bcd30eac0f4238b8d74bf73998547b.jpg" />
+    <Content Include="uploade\134c6cbbbb0a4a57be8b24cc986d8ea1.jpg" />
+    <Content Include="uploade\184b9da272bf4b66ad59ca480a9e4139.jpg" />
+    <Content Include="uploade\19c4229cccbe454c9062032dfe417d04.jpg" />
+    <Content Include="uploade\1d9da9b9522343319794c146ac11b856.jpg" />
+    <Content Include="uploade\1f71f651b5994f879bf876e7206c359e.jpg" />
+    <Content Include="uploade\1fde320121e842008473fba9cf7cba2b.jpg" />
+    <Content Include="uploade\203e0e4da5c24453861530f875b2b33a.jpg" />
+    <Content Include="uploade\21787123a76d4eec8843e813dff584a7.png" />
+    <Content Include="uploade\228dc59bfa114d56b695daa9078dd8d6.jpg" />
+    <Content Include="uploade\228e389631a241c585e280dfe49dea29.jpg" />
+    <Content Include="uploade\228e389631a241c585e280dfe49dea29.png" />
+    <Content Include="uploade\22e3c45fc18f42d38b3ff5491d098a12.jpg" />
+    <Content Include="uploade\237493d3c37145cca81f4d9780fc2497.jpg" />
+    <Content Include="uploade\237493d3c37145cca81f4d9780fc2497.png" />
+    <Content Include="uploade\273a1bb9856c46e1ae40d19900692075.jpg" />
+    <Content Include="uploade\292bce54332c4a378fe4cb71598bb6b2.jpg" />
+    <Content Include="uploade\2d126c47dbfa46c1be0f577f8d802f9a.jpg" />
+    <Content Include="uploade\3109ebc919de4c64aa778a9534d415d0.gif" />
+    <Content Include="uploade\331f352b7df448868a9d503dc6b8aef5.png" />
+    <Content Include="uploade\380b2b96b31448c892967deaf94cec43.gif" />
+    <Content Include="uploade\38b1f379437c40d28ec16da84db41a8b.jpg" />
+    <Content Include="uploade\3a44677bd839459b8452d580c695210d.gif" />
+    <Content Include="uploade\3d47372bd0754576a1d789968360a650.jpg" />
+    <Content Include="uploade\4a154c35d51f4ca3894fe0e4d005b7ac.jpeg" />
+    <Content Include="uploade\51c507bd1780483396938725df524744.png" />
+    <Content Include="uploade\51e28be1da8642fcbcf921c6520a2cef.gif" />
+    <Content Include="uploade\525e60ed250148eca97328f16e496355.jpg" />
+    <Content Include="uploade\525e60ed250148eca97328f16e496355.png" />
+    <Content Include="uploade\54886bc37a054a4592125e3def403d5d.jpg" />
+    <Content Include="uploade\5b79421c96c549c8b2dfded724991c7e.png" />
+    <Content Include="uploade\5c52c05eb5f3431f8ea0c35b57adb07c.jpeg" />
+    <Content Include="uploade\5ea4a04629574e36a073d1b71f8690da.jpeg" />
+    <Content Include="uploade\60dadd455fdf46afacef5468a2bbe471.jpg" />
+    <Content Include="uploade\61c5e65339514920878f6eafcdfdf89d.gif" />
+    <Content Include="uploade\6229fef93de94c78841b9af8aff389e9.jpg" />
+    <Content Include="uploade\636567990471960956Chrysanthemum.jpg" />
+    <Content Include="uploade\636599147091091983Tulips.jpg" />
+    <Content Include="uploade\636599176375149907Tulips.jpg" />
+    <Content Include="uploade\636599177497606728Chrysanthemum.jpg" />
+    <Content Include="uploade\636599177652190854Hydrangeas.jpg" />
+    <Content Include="uploade\636599179450401451Jellyfish.jpg" />
+    <Content Include="uploade\636599179605579834Penguins.jpg" />
+    <Content Include="uploade\636599180401409297Chrysanthemum.jpg" />
+    <Content Include="uploade\636599180548982036Lighthouse.jpg" />
+    <Content Include="uploade\636600971696448148Desert.jpg" />
+    <Content Include="uploade\636601034534163073Hydrangeas.jpg" />
+    <Content Include="uploade\636601036290940396Penguins.jpg" />
+    <Content Include="uploade\636601038123240359Tulips.jpg" />
+    <Content Include="uploade\636601040107585913Chrysanthemum.jpg" />
+    <Content Include="uploade\636611180825726865default-user.jpg" />
+    <Content Include="uploade\636611214844716640default-user.jpg" />
+    <Content Include="uploade\636611301046066876download.jpg" />
+    <Content Include="uploade\636611302356556516download.jpg" />
+    <Content Include="uploade\636614620935146170default-user.jpg" />
+    <Content Include="uploade\636614640657806070default-user.jpg" />
+    <Content Include="uploade\636614641043927679download %281%29.png" />
+    <Content Include="uploade\636616464241547604images %285%29.jpeg" />
+    <Content Include="uploade\636618951667145241JfYXoNr.gif" />
+    <Content Include="uploade\636621529990484377images %288%29.png" />
+    <Content Include="uploade\636621534682973794download.jpg" />
+    <Content Include="uploade\636621539399513437download.png" />
+    <Content Include="uploade\636625869766901615loader.gif" />
+    <Content Include="uploade\636625870565503817loader.gif" />
+    <Content Include="uploade\646106711376464c8b94011a65738347.jpg" />
+    <Content Include="uploade\687c61394b184bdebc8177917449b393.jpeg" />
+    <Content Include="uploade\69d3db54eb4f4f968026fe2f2036402f.jpg" />
+    <Content Include="uploade\6a109f7142d9429bb22c1f842d86b867.jpg" />
+    <Content Include="uploade\6c5385eac23e43fe85074071c052697e.jpg" />
+    <Content Include="uploade\6c5385eac23e43fe85074071c052697e.png" />
+    <Content Include="uploade\710805e5a004407e8207c962fa732780.jpg" />
+    <Content Include="uploade\74a310d0aa4345db92f5af7a0aa7b027.jpg" />
+    <Content Include="uploade\7589a906110d4dbc8091116a54dc1253.jpg" />
+    <Content Include="uploade\75f9f4fa31da45c280fad8a803778a38.jpeg" />
+    <Content Include="uploade\75f9f4fa31da45c280fad8a803778a38.jpg" />
+    <Content Include="uploade\75f9f4fa31da45c280fad8a803778a38.png" />
+    <Content Include="uploade\772ff3e6ea6e461684da69a889ca792c.jpg" />
+    <Content Include="uploade\774d1013ddfa4716b8ad78445f91c4a8.jpeg" />
+    <Content Include="uploade\776247d2fb2f4610afeb3fb7d31373d0.jpg" />
+    <Content Include="uploade\7890b6ea3a2e421eb0fdebbfb5c975e9.jpg" />
+    <Content Include="uploade\79a4a66dd7384f20a0dbcae18a0af908.jpeg" />
+    <Content Include="uploade\79a4a66dd7384f20a0dbcae18a0af908.png" />
+    <Content Include="uploade\7a8c4af947f045e089c85aa2b5413b4c.jpeg" />
+    <Content Include="uploade\7d04a7bb6a1b4db8bc7716f06e3315df.jpg" />
+    <Content Include="uploade\8024bc7fde904b76854aa81ef9a22e0e.gif" />
+    <Content Include="uploade\8316aa87c5d04361a1c1ff83b09c236c.png" />
+    <Content Include="uploade\843749a228b740518e6dd669fc17d321.jpeg" />
+    <Content Include="uploade\882b9ac30db04bfb991bb403245d5c0a.jpeg" />
+    <Content Include="uploade\8a160a610cc24217a9c289086ac11d62.jpg" />
+    <Content Include="uploade\9455bfc4e1494838bbbb34ffae26ab69.png" />
+    <Content Include="uploade\94cf485c9d0e4d6d836eddd3a946cea5.jpg" />
+    <Content Include="uploade\98a8bcc4cdce43639833da15a6902fee.jpeg" />
+    <Content Include="uploade\9de8e44da3564fe0b47857a7da109465.jpg" />
+    <Content Include="uploade\a392945167604071bdc3ccbe4a7cffdf.jpg" />
+    <Content Include="uploade\a628dd4337144fdaba0120a24f2f6a17.jpg" />
+    <Content Include="uploade\a6b3f4631a014c7eb510d507c5432372.png" />
+    <Content Include="uploade\a7df75da780441de8fa7a04484c34fd5.png" />
+    <Content Include="uploade\a9a381ee5eb3414891794091fa14a0db.jpg" />
+    <Content Include="uploade\aaa72d93361440f0bbc28561c35bcd20.jpeg" />
+    <Content Include="uploade\acb6cb7dd1e442778827ff287bfc472a.jpg" />
+    <Content Include="uploade\af5526b2051a44d6886fbfa713e3a127.jpeg" />
+    <Content Include="uploade\b11ae147e2a04bc0ac43675504539044.jpg" />
+    <Content Include="uploade\b14ff1ea42b84006b32e64ee8a3d25ab.jpeg" />
+    <Content Include="uploade\b1c227fcabd147f6864914c47744e352.gif" />
+    <Content Include="uploade\b39ff2a61551459f91ab9fbafbb3eda1.jpg" />
+    <Content Include="uploade\b4efcba210094ea8b6d66fd484760348.jpg" />
+    <Content Include="uploade\b81a8a3061a3465fb64807e0039266c6.jpeg" />
+    <Content Include="uploade\b81a8a3061a3465fb64807e0039266c6.png" />
+    <Content Include="uploade\bf45a222db86465c8d0348ea45c6ff48.jpg" />
+    <Content Include="uploade\c0423452816a4e7fa982289fbe1a5f1e.jpg" />
+    <Content Include="uploade\c50b057f22d240daaefcbdba1d205681.gif" />
+    <Content Include="uploade\c55deeda5f514410a4acc85e9398a5eb.jpg" />
+    <Content Include="uploade\c764750a9dea4af2a82274b8fa565dbb.jpg" />
+    <Content Include="uploade\c900cca6fd32450d99612e3a7d5bd096.jpg" />
+    <Content Include="uploade\cd415a3fc3ad44d89530f8ed0794a850.jpg" />
+    <Content Include="uploade\cead7b8125b74e84928a9f8a8bbcd44e.jpeg" />
+    <Content Include="uploade\d0d2fc5ff340480e85cc0d6113a541be.jpeg" />
+    <Content Include="uploade\d2ae80e1fbc44a0a813935f96ab8f9de.jpg" />
+    <Content Include="uploade\d698e02c8b074223861b901cdbb57f81.jpg" />
+    <Content Include="uploade\d913b6dd71cc41c9afe58303453bf45c.jpg" />
+    <Content Include="uploade\d9d0b45cefe04befa342f1aae33c8c86.jpg" />
+    <Content Include="uploade\dadef82aef694c62989258cb337d1ed4.jpg" />
+    <Content Include="uploade\db4d6e3331e34733b4a7b67680526ad7.jpg" />
+    <Content Include="uploade\dd16e060e2df4f88833a5cd47c40cb7e.jpeg" />
+    <Content Include="uploade\de04f5b71d144ebd988eb56da4c83b67.jpeg" />
+    <Content Include="uploade\df60f2f7690b43eaaf54636331d6bf6e.jpg" />
+    <Content Include="uploade\e4d608e07fdc47a3b07105acbe17e2e0.jpg" />
+    <Content Include="uploade\e4d608e07fdc47a3b07105acbe17e2e0.png" />
+    <Content Include="uploade\e574ba748a304b16a3aae4289a4e377a.png" />
+    <Content Include="uploade\e6517c03b24044fcb1f4b80c861e88b0.png" />
+    <Content Include="uploade\f4d8c431883649ee97c08d310f354833.png" />
+    <Content Include="uploade\f5b9a11b9ae2457688c25276d04dc7c5.png" />
+    <Content Include="uploade\fc1fb4b0c00942ecb581967360455b28.png" />
+    <Content Include="UploadPurchaseExcel.aspx" />
+    <Content Include="User.aspx" />
+    <Content Include="Vacate.aspx" />
+    <Content Include="VacatedList.aspx" />
+    <Content Include="VacatedReport.aspx" />
+    <Content Include="Vender1.aspx" />
+    <Content Include="VerifyMembers.aspx" />
+    <Content Include="WareHouseDetails.aspx" />
+    <Content Include="Web.config" />
+    <Content Include="WelcomeMsg.aspx" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="ACBill.aspx.cs">
+      <DependentUpon>ACBill.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AC_Unit_Master.aspx.cs">
+      <DependentUpon>AC_Unit_Master.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddonService.aspx.cs">
+      <DependentUpon>AddonService.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddPromotion.aspx.cs">
+      <DependentUpon>AddPromotion.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AddProperty.aspx.cs">
+      <DependentUpon>AddProperty.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdjustedPaymentReport.aspx.cs">
+      <DependentUpon>AdjustedPaymentReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin.aspx.cs">
+      <DependentUpon>Admin.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminMaster.master.cs">
+      <DependentUpon>AdminMaster.master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AdminMaster.master.designer.cs">
+      <DependentUpon>AdminMaster.master</DependentUpon>
+    </Compile>
+    <Compile Include="AdmissionForm.aspx.cs">
+      <DependentUpon>AdmissionForm.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AjustTransactionsReport.aspx.cs">
+      <DependentUpon>AjustTransactionsReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="App_WebReferences\ServiceReference1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="ArrivalReport.aspx.cs">
+      <DependentUpon>ArrivalReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AttendanceAndSalary.aspx.cs">
+      <DependentUpon>AttendanceAndSalary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BedsStatus.aspx.cs">
+      <DependentUpon>BedsStatus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="BookingAndLegder.aspx.cs">
+      <DependentUpon>BookingAndLegder.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CKeditor.aspx.cs">
+      <DependentUpon>CKeditor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CollectionList.aspx.cs">
+      <DependentUpon>CollectionList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CompanyDetail.aspx.cs">
+      <DependentUpon>CompanyDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CompanyRate.aspx.cs">
+      <DependentUpon>CompanyRate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Complaints.aspx.cs">
+      <DependentUpon>Complaints.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="CurrentRecordVacatedList.aspx.cs">
+      <DependentUpon>CurrentRecordVacatedList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Dashboard.aspx.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DayBook.aspx.cs">
+      <DependentUpon>DayBook.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="DayReport.aspx.cs">
+      <DependentUpon>DayReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Demo\DAL.cs" />
+    <Compile Include="Demo\SendSms.cs" />
+    <Compile Include="Demo\SqlDBHelper.cs" />
+    <Compile Include="Discount.aspx.cs">
+      <DependentUpon>Discount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Edit_Owner.aspx.cs">
+      <DependentUpon>Edit_Owner.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Edit_TenantList.aspx.cs">
+      <DependentUpon>Edit_TenantList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ElectricityUsageAccount.aspx.cs">
+      <DependentUpon>ElectricityUsageAccount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="EnrollmentPrint.aspx.cs">
+      <DependentUpon>EnrollmentPrint.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Expanse.aspx.cs">
+      <DependentUpon>Expanse.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ExpansesMaster.aspx.cs">
+      <DependentUpon>ExpansesMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FutureRenewalsReport.aspx.cs">
+      <DependentUpon>FutureRenewalsReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="FutureVacatingReport.aspx.cs">
+      <DependentUpon>FutureVacatingReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="JoiningReport.aspx.cs">
+      <DependentUpon>JoiningReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LeasesMoreDetails.aspx.cs">
+      <DependentUpon>LeasesMoreDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="LeaveMaster.aspx.cs">
+      <DependentUpon>LeaveMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="login.aspx.cs">
+      <DependentUpon>login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NewJoining.aspx.cs">
+      <DependentUpon>NewJoining.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Notice.aspx.cs">
+      <DependentUpon>Notice.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="NoticeMaster.aspx.cs">
+      <DependentUpon>NoticeMaster.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="OtherPassageCreation.aspx.cs">
+      <DependentUpon>OtherPassageCreation.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Owner.aspx.cs">
+      <DependentUpon>Owner.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Passbook.aspx.cs">
+      <DependentUpon>Passbook.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PaymentDetail.aspx.cs">
+      <DependentUpon>PaymentDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PaymentReceipt.aspx.cs">
+      <DependentUpon>PaymentReceipt.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PaymentsCollection.aspx.cs">
+      <DependentUpon>PaymentsCollection.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PoliceVerification.aspx.cs">
+      <DependentUpon>PoliceVerification.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="PreviousBalance.aspx.cs">
+      <DependentUpon>PreviousBalance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="automaticrentservice\Service1.cs" />
+    <Compile Include="RevenueReport.aspx.cs">
+      <DependentUpon>RevenueReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RoomEntry.aspx.cs">
+      <DependentUpon>RoomEntry.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Roomrate.aspx.cs">
+      <DependentUpon>Roomrate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="RoomType.aspx.cs">
+      <DependentUpon>RoomType.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SecurityDetail.aspx.cs">
+      <DependentUpon>SecurityDetail.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="SecurityPassbook.aspx.cs">
+      <DependentUpon>SecurityPassbook.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="showAttendanceAndSalary.aspx.cs">
+      <DependentUpon>showAttendanceAndSalary.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ShowBedStatus.aspx.cs">
+      <DependentUpon>ShowBedStatus.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ShowComplaints.aspx.cs">
+      <DependentUpon>ShowComplaints.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ShowTenants.aspx.cs">
+      <DependentUpon>ShowTenants.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="ShowTenantSecurity.aspx.cs">
+      <DependentUpon>ShowTenantSecurity.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TenantJoining.aspx.cs">
+      <DependentUpon>TenantJoining.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TenantList.aspx.cs">
+      <DependentUpon>TenantList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="TermCondition.aspx.cs">
+      <DependentUpon>TermCondition.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Test.cs" />
+    <Compile Include="UploadPurchaseExcel.aspx.cs">
+      <DependentUpon>UploadPurchaseExcel.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="User.aspx.cs">
+      <DependentUpon>User.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Vacate.aspx.cs">
+      <DependentUpon>Vacate.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VacatedList.aspx.cs">
+      <DependentUpon>VacatedList.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VacatedReport.aspx.cs">
+      <DependentUpon>VacatedReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Vender1.aspx.cs">
+      <DependentUpon>Vender1.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="VerifyMembers.aspx.cs">
+      <DependentUpon>VerifyMembers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WareHouseDetails.aspx.cs">
+      <DependentUpon>WareHouseDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="WelcomeMsg.aspx.cs">
+      <DependentUpon>WelcomeMsg.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="AC_Unit_Master.aspx.designer.cs">
+      <DependentUpon>AC_Unit_Master.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ACBill.aspx.designer.cs">
+      <DependentUpon>ACBill.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AddonService.aspx.designer.cs">
+      <DependentUpon>AddonService.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AddPromotion.aspx.designer.cs">
+      <DependentUpon>AddPromotion.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AddProperty.aspx.designer.cs">
+      <DependentUpon>AddProperty.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdjustedPaymentReport.aspx.designer.cs">
+      <DependentUpon>AdjustedPaymentReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin.aspx.designer.cs">
+      <DependentUpon>Admin.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AdmissionForm.aspx.designer.cs">
+      <DependentUpon>AdmissionForm.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AjustTransactionsReport.aspx.designer.cs">
+      <DependentUpon>AjustTransactionsReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ArrivalReport.aspx.designer.cs">
+      <DependentUpon>ArrivalReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="AttendanceAndSalary.aspx.designer.cs">
+      <DependentUpon>AttendanceAndSalary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BedsStatus.aspx.designer.cs">
+      <DependentUpon>BedsStatus.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="BookingAndLegder.aspx.designer.cs">
+      <DependentUpon>BookingAndLegder.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CKeditor.aspx.designer.cs">
+      <DependentUpon>CKeditor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CollectionList.aspx.designer.cs">
+      <DependentUpon>CollectionList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CompanyDetail.aspx.designer.cs">
+      <DependentUpon>CompanyDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CompanyRate.aspx.designer.cs">
+      <DependentUpon>CompanyRate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Complaints.aspx.designer.cs">
+      <DependentUpon>Complaints.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="CurrentRecordVacatedList.aspx.designer.cs">
+      <DependentUpon>CurrentRecordVacatedList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Dashboard.aspx.designer.cs">
+      <DependentUpon>Dashboard.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DayBook.aspx.designer.cs">
+      <DependentUpon>DayBook.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="DayReport.aspx.designer.cs">
+      <DependentUpon>DayReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Discount.aspx.designer.cs">
+      <DependentUpon>Discount.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Edit_Owner.aspx.designer.cs">
+      <DependentUpon>Edit_Owner.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Edit_TenantList.aspx.designer.cs">
+      <DependentUpon>Edit_TenantList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ElectricityUsageAccount.aspx.designer.cs">
+      <DependentUpon>ElectricityUsageAccount.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="EnrollmentPrint.aspx.designer.cs">
+      <DependentUpon>EnrollmentPrint.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Expanse.aspx.designer.cs">
+      <DependentUpon>Expanse.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ExpansesMaster.aspx.designer.cs">
+      <DependentUpon>ExpansesMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FutureRenewalsReport.aspx.designer.cs">
+      <DependentUpon>FutureRenewalsReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="FutureVacatingReport.aspx.designer.cs">
+      <DependentUpon>FutureVacatingReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="JoiningReport.aspx.designer.cs">
+      <DependentUpon>JoiningReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LeasesMoreDetails.aspx.designer.cs">
+      <DependentUpon>LeasesMoreDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="LeaveMaster.aspx.designer.cs">
+      <DependentUpon>LeaveMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="login.aspx.designer.cs">
+      <DependentUpon>login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NewJoining.aspx.designer.cs">
+      <DependentUpon>NewJoining.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Notice.aspx.designer.cs">
+      <DependentUpon>Notice.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="NoticeMaster.aspx.designer.cs">
+      <DependentUpon>NoticeMaster.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="OtherPassageCreation.aspx.designer.cs">
+      <DependentUpon>OtherPassageCreation.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Owner.aspx.designer.cs">
+      <DependentUpon>Owner.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Passbook.aspx.designer.cs">
+      <DependentUpon>Passbook.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentDetail.aspx.designer.cs">
+      <DependentUpon>PaymentDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentReceipt.aspx.designer.cs">
+      <DependentUpon>PaymentReceipt.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PaymentsCollection.aspx.designer.cs">
+      <DependentUpon>PaymentsCollection.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PoliceVerification.aspx.designer.cs">
+      <DependentUpon>PoliceVerification.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="PreviousBalance.aspx.designer.cs">
+      <DependentUpon>PreviousBalance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RevenueReport.aspx.designer.cs">
+      <DependentUpon>RevenueReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RoomEntry.aspx.designer.cs">
+      <DependentUpon>RoomEntry.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Roomrate.aspx.designer.cs">
+      <DependentUpon>Roomrate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="RoomType.aspx.designer.cs">
+      <DependentUpon>RoomType.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SecurityDetail.aspx.designer.cs">
+      <DependentUpon>SecurityDetail.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="SecurityPassbook.aspx.designer.cs">
+      <DependentUpon>SecurityPassbook.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="showAttendanceAndSalary.aspx.designer.cs">
+      <DependentUpon>showAttendanceAndSalary.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ShowBedStatus.aspx.designer.cs">
+      <DependentUpon>ShowBedStatus.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ShowComplaints.aspx.designer.cs">
+      <DependentUpon>ShowComplaints.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ShowTenants.aspx.designer.cs">
+      <DependentUpon>ShowTenants.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="ShowTenantSecurity.aspx.designer.cs">
+      <DependentUpon>ShowTenantSecurity.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TenantJoining.aspx.designer.cs">
+      <DependentUpon>TenantJoining.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TenantList.aspx.designer.cs">
+      <DependentUpon>TenantList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="TermCondition.aspx.designer.cs">
+      <DependentUpon>TermCondition.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="UploadPurchaseExcel.aspx.designer.cs">
+      <DependentUpon>UploadPurchaseExcel.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="User.aspx.designer.cs">
+      <DependentUpon>User.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Vacate.aspx.designer.cs">
+      <DependentUpon>Vacate.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="VacatedList.aspx.designer.cs">
+      <DependentUpon>VacatedList.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="VacatedReport.aspx.designer.cs">
+      <DependentUpon>VacatedReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Vender1.aspx.designer.cs">
+      <DependentUpon>Vender1.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="VerifyMembers.aspx.designer.cs">
+      <DependentUpon>VerifyMembers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WareHouseDetails.aspx.designer.cs">
+      <DependentUpon>WareHouseDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="WelcomeMsg.aspx.designer.cs">
+      <DependentUpon>WelcomeMsg.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="AdminMaster.master" />
+    <Content Include="ajax\dashboard-boxrefresh-demo.php" />
+    <None Include="App_WebReferences\ServiceReference1\service.wsdl" />
+    <None Include="App_WebReferences\ServiceReference1\service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="assets\fonts\cJZKeOuBrn4kERxqtaUH3T8E0i7KZn-EPnyo3HZu7kw.woff" />
+    <Content Include="assets\fonts\DXI1ORHCpsQm3Vp6mXoaTXhCUOGz7vYGh680lGh-uXM.woff" />
+    <Content Include="assets\fonts\k3k702ZOKiLJc3WVjuplzHhCUOGz7vYGh680lGh-uXM.woff" />
+    <Content Include="assets\fonts\MTP_ySUJH_bn48VBG8sNSnhCUOGz7vYGh680lGh-uXM.woff" />
+    <Content Include="assets\img\social\Thumbs.db" />
+    <Content Include="assets\plugins\bootstrap-colorpicker\less\colorpicker.less" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\.gitignore" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\LICENSE" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\README.md" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\static\config.rb" />
+    <Content Include="assets\plugins\bootstrap-toggle-buttons\static\sass\bootstrap-toggle-buttons.scss" />
+    <Content Include="assets\plugins\fancybox\.gitattributes" />
+    <Content Include="assets\plugins\fancybox\CHANGELOG.md" />
+    <Content Include="assets\plugins\fancybox\README.md" />
+    <Content Include="assets\plugins\font-awesome\font\fontawesome-webfont.eot" />
+    <Content Include="assets\plugins\font-awesome\font\fontawesome-webfont.ttf" />
+    <Content Include="assets\plugins\font-awesome\font\fontawesome-webfont.woff" />
+    <Content Include="assets\plugins\font-awesome\font\FontAwesome.otf" />
+    <Content Include="assets\plugins\font-awesome\less\bootstrap.less" />
+    <Content Include="assets\plugins\font-awesome\less\core.less" />
+    <Content Include="assets\plugins\font-awesome\less\extras.less" />
+    <Content Include="assets\plugins\font-awesome\less\font-awesome-ie7.less" />
+    <Content Include="assets\plugins\font-awesome\less\font-awesome.less" />
+    <Content Include="assets\plugins\font-awesome\less\icons.less" />
+    <Content Include="assets\plugins\font-awesome\less\mixins.less" />
+    <Content Include="assets\plugins\font-awesome\less\path.less" />
+    <Content Include="assets\plugins\font-awesome\less\variables.less" />
+    <Content Include="assets\plugins\font-awesome\scss\font-awesome-ie7.scss" />
+    <Content Include="assets\plugins\font-awesome\scss\font-awesome.scss" />
+    <Content Include="assets\plugins\font-awesome\scss\_bootstrap.scss" />
+    <Content Include="assets\plugins\font-awesome\scss\_core.scss" />
+    <Content Include="assets\plugins\font-awesome\scss\_extras.scss" />
+    <Content Include="assets\plugins\font-awesome\scss\_icons.scss" />
+    <Content Include="assets\plugins\font-awesome\scss\_mixins.scss" />
+    <Content Include="assets\plugins\font-awesome\scss\_path.scss" />
+    <Content Include="assets\plugins\font-awesome\scss\_variables.scss" />
+    <Content Include="assets\plugins\glyphicons\fonts\glyphicons-regular.eot" />
+    <Content Include="assets\plugins\glyphicons\fonts\glyphicons-regular.otf" />
+    <Content Include="assets\plugins\glyphicons\fonts\glyphicons-regular.ttf" />
+    <Content Include="assets\plugins\glyphicons\fonts\glyphicons-regular.woff" />
+    <Content Include="assets\plugins\glyphicons\less\glyphicons.less" />
+    <Content Include="assets\plugins\glyphicons\less\reset.less" />
+    <Content Include="assets\plugins\glyphicons\less\site.less" />
+    <Content Include="assets\plugins\glyphicons\less\style.less" />
+    <Content Include="assets\plugins\glyphicons_halflings\fonts\glyphiconshalflings-regular.eot" />
+    <Content Include="assets\plugins\glyphicons_halflings\fonts\glyphiconshalflings-regular.otf" />
+    <Content Include="assets\plugins\glyphicons_halflings\fonts\glyphiconshalflings-regular.ttf" />
+    <Content Include="assets\plugins\glyphicons_halflings\fonts\glyphiconshalflings-regular.woff" />
+    <Content Include="assets\plugins\glyphicons_halflings\less\halflings.less" />
+    <Content Include="assets\plugins\glyphicons_halflings\less\reset.less" />
+    <Content Include="assets\plugins\glyphicons_halflings\less\site.less" />
+    <Content Include="assets\plugins\glyphicons_halflings\less\style.less" />
+    <Content Include="assets\plugins\gritter\README.markdown" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\jquery.easy-pie-chart.coffee" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\Makefile" />
+    <Content Include="assets\plugins\jquery-easy-pie-chart\Readme.md" />
+    <Content Include="assets\plugins\jquery-inputmask\README.md" />
+    <Content Include="assets\plugins\jquery-knob\README.md" />
+    <Content Include="assets\plugins\jquery-multi-select\.gitignore" />
+    <Content Include="assets\plugins\jquery-multi-select\jquery.multi-select.jquery.json" />
+    <Content Include="assets\plugins\jquery-multi-select\README.markdown" />
+    <Content Include="assets\plugins\jquery-multi-select\test\lib\jasmine-1.2.0\MIT.LICENSE" />
+    <Content Include="assets\plugins\jquery-nestable\README.md" />
+    <Content Include="assets\plugins\jquery-slimscroll\README.md" />
+    <Content Include="assets\plugins\jquery-slimscroll\slimScroll.jquery.json" />
+    <Content Include="assets\plugins\jquery-tags-input\README.md" />
+    <Content Include="assets\plugins\jquery-ui-touch-punch\README.md" />
+    <Content Include="assets\plugins\jquery-validation\.gitattributes" />
+    <Content Include="assets\plugins\jquery-validation\.gitignore" />
+    <Content Include="assets\plugins\jquery-validation\.travis.yml" />
+    <Content Include="assets\plugins\jquery-validation\CONTRIBUTING.md" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\fonts\Anorexia.ttf" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\images\.htaccess" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\images\image.php" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\image_req.php" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\index.php" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\newsession.php" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\process.php" />
+    <Content Include="assets\plugins\jquery-validation\demo\captcha\rand.php" />
+    <Content Include="assets\plugins\jquery-validation\package.json" />
+    <Content Include="assets\plugins\jquery-validation\README.md" />
+    <Content Include="assets\plugins\jquery-validation\todo" />
+    <Content Include="assets\plugins\jquery-validation\validation.jquery.json" />
+    <Content Include="assets\plugins\jquery.pwstrength.bootstrap\README.md" />
+    <Content Include="assets\plugins\jqvmap\.gitignore" />
+    <Content Include="assets\plugins\jqvmap\README.md" />
+    <Content Include="assets\plugins\select2\component.json" />
+    <Content Include="assets\plugins\select2\LICENSE" />
+    <Content Include="assets\plugins\select2\README.md" />
+    <Content Include="assets\plugins\select2\release.sh" />
+    <Content Include="assets\plugins\select2\select2.jquery.json" />
+    <Content Include="assets\plugins\select2\select2_locale_en.js.template" />
+    <Content Include="CKeditor\CHANGES.md" />
+    <Content Include="CKeditor\LICENSE.md" />
+    <Content Include="CKeditor\plugins\scayt\CHANGELOG.md" />
+    <Content Include="CKeditor\plugins\scayt\LICENSE.md" />
+    <Content Include="CKeditor\plugins\scayt\README.md" />
+    <Content Include="CKeditor\plugins\wsc\LICENSE.md" />
+    <Content Include="CKeditor\plugins\wsc\README.md" />
+    <Content Include="CKeditor\README.md" />
+    <Content Include="CKeditor\samples\old\assets\posteddata.php" />
+    <Content Include="CKeditor\samples\old\htmlwriter\assets\outputforflash\outputforflash.fla" />
+    <Content Include="CKeditor\samples\old\sample_posteddata.php" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\font\config.json" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\font\fontello.eot" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\font\fontello.ttf" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\font\fontello.woff" />
+    <Content Include="CKeditor\samples\toolbarconfigurator\lib\codemirror\LICENSE" />
+    <Content Include="CKeditor\skins\moono-lisa\readme.md" />
+    <Content Include="Content\Scripts\jquery-1.9.1.min.map" />
+    <Content Include="ElectricityUsageAccount.aspx.cs - Shortcut.lnk" />
+    <Content Include="fonts\fontawesome-webfont.eot" />
+    <Content Include="fonts\fontawesome-webfont.ttf" />
+    <Content Include="fonts\fontawesome-webfont.woff" />
+    <Content Include="fonts\FontAwesome.otf" />
+    <Content Include="fonts\ionicons.eot" />
+    <Content Include="fonts\ionicons.ttf" />
+    <Content Include="fonts\ionicons.woff" />
+    <Content Include="less\404_500_errors.less" />
+    <Content Include="less\AdminLTE.less" />
+    <Content Include="less\alerts.less" />
+    <Content Include="less\boxes.less" />
+    <Content Include="less\buttons.less" />
+    <Content Include="less\callout.less" />
+    <Content Include="less\core.less" />
+    <Content Include="less\dropdown.less" />
+    <Content Include="less\forms.less" />
+    <Content Include="less\header.less" />
+    <Content Include="less\iCheck.less" />
+    <Content Include="less\invoice.less" />
+    <Content Include="less\lockscreen.less" />
+    <Content Include="less\login_and_register.less" />
+    <Content Include="less\mailbox.less" />
+    <Content Include="less\mixins.less" />
+    <Content Include="less\navs.less" />
+    <Content Include="less\pace.less" />
+    <Content Include="less\progress-bars.less" />
+    <Content Include="less\sidebar.less" />
+    <Content Include="less\skins.less" />
+    <Content Include="less\small-box.less" />
+    <Content Include="less\timeline.less" />
+    <Content Include="less\vars.less" />
+    <None Include="packages.config" />
+    <Content Include="uploade\636599143295844036" />
+    <Content Include="uploade\636611193904987586" />
+    <Content Include="uploade\636611215378330073" />
+    <Content Include="uploade\636614621423005809" />
+    <Content Include="uploade\636616464405711320" />
+    <Content Include="uploade\636621526996669369" />
+    <Content Include="uploade\636621528502969894" />
+    <Content Include="uploade\636621595066416553" />
+    <Content Include="uploade\636625871370812074" />
+    <Content Include="uploade\636625871616344120" />
+    <Content Include="uploade\636625875077273926" />
+    <Content Include="uploade\CollectionReport.xlsx" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.1.min.map" />
+    <Content Include="Scripts\moment.min.js.map" />
+    <Content Include="Scripts\moment-with-locales.min.js.map" />
+    <None Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+    <None Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </None>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>50456</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44366/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.2.0.1\build\net46\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.props'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.23.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.23.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.23.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.23.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.23.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.23.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.2.23.0\build\Microsoft.ApplicationInsights.WindowsServer.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.WindowsServer.2.23.0\build\Microsoft.ApplicationInsights.WindowsServer.targets'))" />
+    <Error Condition="!Exists('..\packages\Microsoft.ApplicationInsights.Web.2.23.0\build\Microsoft.ApplicationInsights.Web.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.ApplicationInsights.Web.2.23.0\build\Microsoft.ApplicationInsights.Web.targets'))" />
+  </Target>
+  <Import Project="..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.23.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.DependencyCollector.2.23.0\build\Microsoft.ApplicationInsights.DependencyCollector.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.23.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.PerfCounterCollector.2.23.0\build\Microsoft.ApplicationInsights.PerfCounterCollector.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.23.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.2.23.0\build\Microsoft.ApplicationInsights.WindowsServer.TelemetryChannel.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.WindowsServer.2.23.0\build\Microsoft.ApplicationInsights.WindowsServer.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.WindowsServer.2.23.0\build\Microsoft.ApplicationInsights.WindowsServer.targets')" />
+  <Import Project="..\packages\Microsoft.ApplicationInsights.Web.2.23.0\build\Microsoft.ApplicationInsights.Web.targets" Condition="Exists('..\packages\Microsoft.ApplicationInsights.Web.2.23.0\build\Microsoft.ApplicationInsights.Web.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>
